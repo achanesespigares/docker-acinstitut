@@ -1,5 +1,5 @@
 // prueba.mjs · Eliges cómo lo montas, dices si funcionará y ves lo que contestó y dónde se corta el camino (libro de Docker y Kubernetes · AC Institut)
-// Todas las combinaciones se han ejecutado de verdad: están en «casos» del archivo, y las graba herramientas/graba_parte3.py.
+// Todas las combinaciones se han ejecutado de verdad: están en «casos» del archivo, y las graban herramientas/graba_parte3.py y graba_parte4.py.
 // Directiva: {"titulo":"…","etiqueta":"…","idea":"…","archivo":"datos/parte3/puertos.json","ejes":[{"nombre":"…","opciones":{"nada":"sin -p"}}],"tramos":["…",…],
 //   "pregunta":"¿Se abre?","si":"Se abre","no":"No se abre","casos":[["bien/*/tu",null,"nota"],["nada/*/*",1,"nota"]]}   caso: patrón, en qué tramo se corta (null, en ninguno) y nota; vale el primero que encaja
 import { esc, md, lee, marco, trae, carga } from "./base.mjs";
@@ -13,7 +13,7 @@ const CSS = `
 `;
 function monta(C, D, el) {
   const E = C.ejes, claves = E.map(e => Object.keys(e.opciones)), R = new Map(); let s = claves.map(c => c[0]);
-  const encaja = (p, k) => p.split("/").every((x, i) => x === "*" || x === k.split("/")[i]), caso = k => C.casos.find(c => encaja(c[0], k)) || [k, null, ""], ok = x => x.abre ?? x.contesta;
+  const encaja = (p, k) => p.split("/").every((x, i) => x === "*" || x === k.split("/")[i]), caso = k => C.casos.find(c => encaja(c[0], k)) || [k, null, ""], ok = x => x.abre ?? x.contesta ?? x.puede ?? x.publica ?? x.consigue;
   const q = marco(el, C, CSS, '<div class="pr-e">' + E.map((e, i) => '<div><b>' + esc(e.nombre) + '</b><span class="mv-fila" role="group" aria-label="' + esc(e.nombre) + '">' + Object.entries(e.opciones).map(([k, t]) => '<button type="button" class="mv-b' + (t.startsWith("`") ? " co" : "") + '" data-e="' + i + '" data-k="' + k + '">' + esc(t.replace(/`/g, "")) + "</button>").join("") + "</span></div>").join("") + '</div><p class="mv-narr" aria-live="polite"></p><div class="pr-d"></div><div class="mv-caja pr-t"><div class="mv-barra"><span>Terminal</span><span>Docker ' + esc(D.docker) + '</span></div><pre></pre></div><ol class="pr-c">' + C.tramos.map(t => "<li><span>" + esc(t) + "</span></li>").join("") + '</ol><div class="mv-fila"><button type="button" class="mv-b mv-proy" title="Pantalla completa, para clase">Proyectar</button><span class="mv-cuenta"></span></div>');
   function pinta() {
     const k = s.join("/"), x = D.casos[k], v = R.has(k), [, corte, nota] = caso(k), bien = R.get(k) === ok(x);

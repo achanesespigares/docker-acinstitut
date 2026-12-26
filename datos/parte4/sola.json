@@ -1,0 +1,209 @@
+{
+ "docker": "29.10.2",
+ "archivo": [
+  "name: Imagen",
+  "on:",
+  "  push:",
+  "    branches: [main]",
+  "  pull_request:",
+  "",
+  "permissions:",
+  "  contents: read",
+  "  packages: write",
+  "",
+  "env:",
+  "  IMAGEN: ghcr.io/${{ github.repository }}",
+  "",
+  "jobs:",
+  "  imagen:",
+  "    runs-on: ubuntu-latest",
+  "    steps:",
+  "      - uses: actions/checkout@v7",
+  "      - name: Construir",
+  "        run: docker build -t prueba .",
+  "      - name: Probar",
+  "        run: docker run --rm prueba python -m unittest",
+  "      - name: Publicar",
+  "        if: github.ref == 'refs/heads/main'",
+  "        env:",
+  "          CLAVE: ${{ secrets.GITHUB_TOKEN }}",
+  "        run: |",
+  "          echo \"$CLAVE\" | docker login ghcr.io -u \"${{ github.actor }}\" --password-stdin",
+  "          docker tag prueba \"$IMAGEN:latest\"",
+  "          docker tag prueba \"$IMAGEN:${{ github.sha }}\"",
+  "          docker push --all-tags \"$IMAGEN\""
+ ],
+ "casos": {
+  "bien/main": {
+   "pasos": [
+    {
+     "nombre": "Descargar",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Construir",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Probar",
+     "estado": "bien",
+     "sale": "Ran 1 test in 0.000s\nOK"
+    },
+    {
+     "nombre": "Publicar",
+     "estado": "bien",
+     "sale": ""
+    }
+   ],
+   "publica": true,
+   "etiquetas": [
+    "sha",
+    "latest"
+   ],
+   "orden": "git push",
+   "sale": "✓ Descargar\n✓ Construir\n✓ Probar\n✓ Publicar"
+  },
+  "bien/otra": {
+   "pasos": [
+    {
+     "nombre": "Descargar",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Construir",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Probar",
+     "estado": "bien",
+     "sale": "Ran 1 test in 0.000s\nOK"
+    },
+    {
+     "nombre": "Publicar",
+     "estado": "no",
+     "sale": ""
+    }
+   ],
+   "publica": false,
+   "etiquetas": [],
+   "orden": "git push origin otra",
+   "sale": "✓ Descargar\n✓ Construir\n✓ Probar\n– Publicar (se salta)"
+  },
+  "prueba/main": {
+   "pasos": [
+    {
+     "nombre": "Descargar",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Construir",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Probar",
+     "estado": "mal",
+     "sale": "AssertionError: 7 != 7.5\nRan 1 test in 0.001s\nFAILED (failures=1)"
+    },
+    {
+     "nombre": "Publicar",
+     "estado": "no",
+     "sale": ""
+    }
+   ],
+   "publica": false,
+   "etiquetas": [],
+   "orden": "git push",
+   "sale": "✗ Probar\nAssertionError: 7 != 7.5\nRan 1 test in 0.001s\nFAILED (failures=1)"
+  },
+  "prueba/otra": {
+   "pasos": [
+    {
+     "nombre": "Descargar",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Construir",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Probar",
+     "estado": "mal",
+     "sale": "AssertionError: 7 != 7.5\nRan 1 test in 0.001s\nFAILED (failures=1)"
+    },
+    {
+     "nombre": "Publicar",
+     "estado": "no",
+     "sale": ""
+    }
+   ],
+   "publica": false,
+   "etiquetas": [],
+   "orden": "git push origin otra",
+   "sale": "✗ Probar\nAssertionError: 7 != 7.5\nRan 1 test in 0.001s\nFAILED (failures=1)"
+  },
+  "receta/main": {
+   "pasos": [
+    {
+     "nombre": "Descargar",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Construir",
+     "estado": "mal",
+     "sale": "#6 ERROR: failed to calculate checksum of ref …: \"/calcul.py\": not found\nERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref …: \"/calcul.py\": not found"
+    },
+    {
+     "nombre": "Probar",
+     "estado": "no",
+     "sale": ""
+    },
+    {
+     "nombre": "Publicar",
+     "estado": "no",
+     "sale": ""
+    }
+   ],
+   "publica": false,
+   "etiquetas": [],
+   "orden": "git push",
+   "sale": "✗ Construir\n#6 ERROR: failed to calculate checksum of ref …: \"/calcul.py\": not found\nERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref …: \"/calcul.py\": not found"
+  },
+  "receta/otra": {
+   "pasos": [
+    {
+     "nombre": "Descargar",
+     "estado": "bien",
+     "sale": ""
+    },
+    {
+     "nombre": "Construir",
+     "estado": "mal",
+     "sale": "#6 ERROR: failed to calculate checksum of ref …: \"/calcul.py\": not found\nERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref …: \"/calcul.py\": not found"
+    },
+    {
+     "nombre": "Probar",
+     "estado": "no",
+     "sale": ""
+    },
+    {
+     "nombre": "Publicar",
+     "estado": "no",
+     "sale": ""
+    }
+   ],
+   "publica": false,
+   "etiquetas": [],
+   "orden": "git push origin otra",
+   "sale": "✗ Construir\n#6 ERROR: failed to calculate checksum of ref …: \"/calcul.py\": not found\nERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref …: \"/calcul.py\": not found"
+  }
+ }
+}

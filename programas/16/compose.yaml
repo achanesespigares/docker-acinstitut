@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/clave
+    secrets: [clave]
+    volumes:
+      - datos:/var/lib/postgresql
+      - ./notas.sql:/docker-entrypoint-initdb.d/notas.sql:ro
+
+  web:
+    build: .
+    environment:
+      DB: db
+    secrets: [clave]
+    ports:
+      - "127.0.0.1:8080:8000"
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 64m
+    cpus: 0.5
+    pids_limit: 20
+
+volumes:
+  datos:
+
+secrets:
+  clave:
+    file: ./clave.txt

@@ -1,0 +1,24 @@
+{
+ "docker": "29.10.2",
+ "procesadores": 2,
+ "memoria_sin": {
+  "ultima": "Llevo 200 MB",
+  "codigo": 0,
+  "oom": false
+ },
+ "memoria_con": {
+  "ultima": "Llevo 60 MB",
+  "codigo": 137,
+  "oom": true
+ },
+ "cpu": {
+  "0.25": 4.25,
+  "0.5": 1.99,
+  "1": 0.97,
+  "2": 0.98
+ },
+ "procesos": {
+  "dice": "sh: line 0: can't fork: Resource temporarily unavailable",
+  "codigo": 2
+ }
+}

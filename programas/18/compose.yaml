@@ -1,0 +1,27 @@
+services:
+  agente:
+    image: alpine
+    command: sleep infinity
+    volumes:
+      - ./proyecto:/trabajo
+    working_dir: /trabajo
+    user: "1000:1000"
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 512m
+    networks: [dentro]
+
+  portero:
+    image: python:3.14-slim
+    command: python /portero.py
+    environment:
+      DESTINO: modelo:80
+    volumes:
+      - ./portero.py:/portero.py:ro
+    networks: [dentro, fuera]
+
+networks:
+  dentro:
+    internal: true
+  fuera:

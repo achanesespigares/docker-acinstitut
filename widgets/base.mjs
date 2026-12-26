@@ -65,4 +65,6 @@ export function avanza(el, C, clave, { n, css, antes = "", dentro, pinta, opcion
   q(".mv").addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === "ArrowRight") { e.preventDefault(); q(".mv-sigue").click(); } if (e.key === "ArrowLeft") { e.preventDefault(); q(".mv-atras").click(); } });
   ve(); return { q, va: x => { k = x; tapado = false; intento = null; ve(); } };
 }
+// Si la explicación ha quedado fuera de la pantalla al contestar más abajo, la trae a la vista
+export function asoma(n) { const r = n.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) { n.style.scrollMarginTop = "84px"; n.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); } }
 export function carga(el, promesa, monta) { el.textContent = "Cargando el visualizador…"; promesa.then(monta).catch(e => { el.textContent = "No se ha podido cargar el visualizador: " + e.message; }); }

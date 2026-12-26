@@ -1,0 +1,67 @@
+{
+ "docker": "29.10.2",
+ "compose": "5.8.1",
+ "dos": {
+  "sale": "Container copia-web-1 Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint copia-web-1 (d55ceba30a9788c0e157c770c4a5e130aff00dc94fe3f4618a56e89793fbc01d): Bind for 127.0.0.1:8080 failed: port is already allocated\nError response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint copia-web-1 (d55ceba30a9788c0e157c770c4a5e130aff00dc94fe3f4618a56e89793fbc01d): Bind for 127.0.0.1:8080 failed: port is already allocated",
+  "volumenes": [
+   "academia_datos",
+   "copia_datos"
+  ]
+ },
+ "tres": {
+  "sale": "Container academia-web-2 Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint academia-web-2 (56e3acc2cd019fef052f45d95c55c3dc8ff53041d5a5426d7f0d044851a3d90d): Bind for 127.0.0.1:8080 failed: port is already allocated\nError response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint academia-web-2 (56e3acc2cd019fef052f45d95c55c3dc8ff53041d5a5426d7f0d044851a3d90d): Bind for 127.0.0.1:8080 failed: port is already allocated",
+  "rango": [
+   "La media es 7.13",
+   "La media es 7.13",
+   "La media es 7.13"
+  ]
+ },
+ "ajuste": [
+  "8080",
+  "9090"
+ ],
+ "traducido": 0,
+ "mayusculas": "error parsing reference: \"ghcr.io/Ana/academia\" is not a valid repository/tag: invalid reference format: repository name (Ana/academia) must be lowercase",
+ "clave_nueva": {
+  "antes": "",
+  "orden": "ALTER ROLE",
+  "despues": "La media es 7.13"
+ },
+ "isready": [
+  [
+   "no no",
+   "si no",
+   "no no",
+   "si si"
+  ],
+  [
+   "no no",
+   "si no",
+   "no no",
+   "si si"
+  ],
+  [
+   "no no",
+   "si no",
+   "no no",
+   "si si"
+  ]
+ ],
+ "tarea_acaba": {
+  "codigo": 0,
+  "web": true,
+  "dice": ""
+ },
+ "tarea_falla": {
+  "codigo": 1,
+  "web": false,
+  "dice": "Container tarea-prepara-1 Error service \"prepara\" didn't complete successfully: exit 1"
+ },
+ "cercada": {
+  "pagina": "La media es 7.13",
+  "usuario": "1000:1000",
+  "memoria": 67108864,
+  "lectura": true,
+  "usa": "25.29MiB / 64MiB"
+ }
+}

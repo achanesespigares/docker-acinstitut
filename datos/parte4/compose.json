@@ -1,0 +1,141 @@
+{
+ "docker": "29.10.2",
+ "compose": "5.8.1",
+ "archivo": [
+  "services:",
+  "  db:",
+  "    image: postgres:19-alpine",
+  "    environment:",
+  "      POSTGRES_PASSWORD_FILE: /run/secrets/clave",
+  "    secrets: [clave]",
+  "    volumes:",
+  "      - datos:/var/lib/postgresql",
+  "      - ./notas.sql:/docker-entrypoint-initdb.d/notas.sql:ro",
+  "",
+  "  web:",
+  "    build: .",
+  "    environment:",
+  "      DB: db",
+  "    secrets: [clave]",
+  "    ports:",
+  "      - \"127.0.0.1:8080:8000\"",
+  "",
+  "volumes:",
+  "  datos:",
+  "",
+  "secrets:",
+  "  clave:",
+  "    file: ./clave.txt"
+ ],
+ "pasos": [
+  {
+   "antes": "",
+   "orden": "",
+   "sale": "",
+   "pagina": "",
+   "db": "",
+   "web": "",
+   "red": "",
+   "volumen": ""
+  },
+  {
+   "antes": "",
+   "orden": "docker compose up -d",
+   "sale": "Container academia-web-1 Started\nContainer academia-db-1 Started",
+   "pagina": "La media es 7.13",
+   "db": "0eccc71a1fec",
+   "web": "c27af6338ea6",
+   "red": "f58dc1080e54",
+   "volumen": "2026-12-27T00:22:09+01:00"
+  },
+  {
+   "antes": "",
+   "orden": "docker compose up -d",
+   "sale": "Container academia-db-1 Running\nContainer academia-web-1 Running",
+   "pagina": "La media es 7.13",
+   "db": "0eccc71a1fec",
+   "web": "c27af6338ea6",
+   "red": "f58dc1080e54",
+   "volumen": "2026-12-27T00:22:09+01:00"
+  },
+  {
+   "antes": "",
+   "orden": "docker compose exec db psql -U postgres -c \"insert into notas values ('Nora', 10)\"",
+   "sale": "INSERT 0 1",
+   "pagina": "La media es 7.70",
+   "db": "0eccc71a1fec",
+   "web": "c27af6338ea6",
+   "red": "f58dc1080e54",
+   "volumen": "2026-12-27T00:22:09+01:00"
+  },
+  {
+   "antes": "En web.py cambias «La media es» por «Media de la academia:»",
+   "orden": "docker compose up -d --build",
+   "sale": "Container academia-db-1 Running\nContainer academia-web-1 Recreated\nContainer academia-web-1 Started",
+   "pagina": "Media de la academia: 7.70",
+   "db": "0eccc71a1fec",
+   "web": "49b206b3cf06",
+   "red": "f58dc1080e54",
+   "volumen": "2026-12-27T00:22:09+01:00"
+  },
+  {
+   "antes": "",
+   "orden": "docker compose down",
+   "sale": "Container academia-db-1 Removed\nContainer academia-web-1 Removed\nNetwork academia_default Removed",
+   "pagina": "",
+   "db": "",
+   "web": "",
+   "red": "",
+   "volumen": "2026-12-27T00:22:09+01:00"
+  },
+  {
+   "antes": "",
+   "orden": "docker compose up -d",
+   "sale": "Container academia-web-1 Started\nContainer academia-db-1 Started",
+   "pagina": "Media de la academia: 7.70",
+   "db": "5d26fe0daf74",
+   "web": "d1aa97cc2812",
+   "red": "3c71d87b692c",
+   "volumen": "2026-12-27T00:22:09+01:00"
+  },
+  {
+   "antes": "",
+   "orden": "docker compose down -v",
+   "sale": "Container academia-db-1 Removed\nContainer academia-web-1 Removed\nVolume academia_datos Removed\nNetwork academia_default Removed",
+   "pagina": "",
+   "db": "",
+   "web": "",
+   "red": "",
+   "volumen": ""
+  },
+  {
+   "antes": "",
+   "orden": "docker compose up -d",
+   "sale": "Container academia-web-1 Started\nContainer academia-db-1 Started",
+   "pagina": "Media de la academia: 7.13",
+   "db": "ee58d72d4b55",
+   "web": "c157d40c0dff",
+   "red": "cc16c72f8a93",
+   "volumen": "2026-12-27T00:22:45+01:00"
+  }
+ ],
+ "ordenes": [
+  "docker network create academia",
+  "docker volume create datos",
+  "docker build -t web .",
+  "docker run -d --name db --network academia \\",
+  "  -v datos:/var/lib/postgresql \\",
+  "  -v ./notas.sql:/docker-entrypoint-initdb.d/notas.sql:ro \\",
+  "  -v ./clave.txt:/run/secrets/clave:ro \\",
+  "  -e POSTGRES_PASSWORD_FILE=/run/secrets/clave \\",
+  "  postgres:19-alpine",
+  "docker run -d --name web --network academia \\",
+  "  -v ./clave.txt:/run/secrets/clave:ro \\",
+  "  -e DB=db \\",
+  "  -p 127.0.0.1:8080:8000 \\",
+  "  web"
+ ],
+ "ordenes_pagina": "La media es 7.13",
+ "version": "level=warning msg=\"vieja.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion\"",
+ "sangria": "failed to parse mal.yaml: yaml: line 13: mapping values are not allowed in this context"
+}

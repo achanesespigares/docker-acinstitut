@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/clave
+    secrets: [clave]
+    volumes:
+      - datos:/var/lib/postgresql
+      - ./notas.sql:/docker-entrypoint-initdb.d/notas.sql:ro
+    healthcheck:
+      test: pg_isready -h localhost -U postgres
+      interval: 1s
+      retries: 30
+
+  web:
+    build: .
+    secrets: [clave]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos:
+
+secrets:
+  clave:
+    file: ./clave.txt

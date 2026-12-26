@@ -1,0 +1,134 @@
+{
+ "docker": "29.10.2",
+ "casos": {
+  "normal/etc": {
+   "orden": "docker run --rm alpine touch /etc/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "normal/tmp": {
+   "orden": "docker run --rm alpine touch /tmp/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "normal/dueno": {
+   "orden": "docker run --rm alpine chown nobody /home",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "normal/mia": {
+   "orden": "docker run --rm -v ./mia:/mia alpine touch /mia/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "normal/red": {
+   "orden": "docker run --rm alpine wget -T 3 -qO- http://172.17.0.1:8091",
+   "sale": "hola",
+   "puede": true
+  },
+  "usuario/etc": {
+   "orden": "docker run --rm --user 1000:1000 alpine touch /etc/nuevo",
+   "sale": "touch: /etc/nuevo: Permission denied",
+   "puede": false
+  },
+  "usuario/tmp": {
+   "orden": "docker run --rm --user 1000:1000 alpine touch /tmp/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "usuario/dueno": {
+   "orden": "docker run --rm --user 1000:1000 alpine chown nobody /home",
+   "sale": "chown: /home: Operation not permitted",
+   "puede": false
+  },
+  "usuario/mia": {
+   "orden": "docker run --rm --user 1000:1000 -v ./mia:/mia alpine touch /mia/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "usuario/red": {
+   "orden": "docker run --rm --user 1000:1000 alpine wget -T 3 -qO- http://172.17.0.1:8091",
+   "sale": "hola",
+   "puede": true
+  },
+  "lectura/etc": {
+   "orden": "docker run --rm --read-only alpine touch /etc/nuevo",
+   "sale": "touch: /etc/nuevo: Read-only file system",
+   "puede": false
+  },
+  "lectura/tmp": {
+   "orden": "docker run --rm --read-only alpine touch /tmp/nuevo",
+   "sale": "touch: /tmp/nuevo: Read-only file system",
+   "puede": false
+  },
+  "lectura/dueno": {
+   "orden": "docker run --rm --read-only alpine chown nobody /home",
+   "sale": "chown: /home: Read-only file system",
+   "puede": false
+  },
+  "lectura/mia": {
+   "orden": "docker run --rm --read-only -v ./mia:/mia alpine touch /mia/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "lectura/red": {
+   "orden": "docker run --rm --read-only alpine wget -T 3 -qO- http://172.17.0.1:8091",
+   "sale": "hola",
+   "puede": true
+  },
+  "capas/etc": {
+   "orden": "docker run --rm --cap-drop ALL alpine touch /etc/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "capas/tmp": {
+   "orden": "docker run --rm --cap-drop ALL alpine touch /tmp/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "capas/dueno": {
+   "orden": "docker run --rm --cap-drop ALL alpine chown nobody /home",
+   "sale": "chown: /home: Operation not permitted",
+   "puede": false
+  },
+  "capas/mia": {
+   "orden": "docker run --rm --cap-drop ALL -v ./mia:/mia alpine touch /mia/nuevo",
+   "sale": "touch: /mia/nuevo: Permission denied",
+   "puede": false
+  },
+  "capas/red": {
+   "orden": "docker run --rm --cap-drop ALL alpine wget -T 3 -qO- http://172.17.0.1:8091",
+   "sale": "hola",
+   "puede": true
+  },
+  "red/etc": {
+   "orden": "docker run --rm --network none alpine touch /etc/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "red/tmp": {
+   "orden": "docker run --rm --network none alpine touch /tmp/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "red/dueno": {
+   "orden": "docker run --rm --network none alpine chown nobody /home",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "red/mia": {
+   "orden": "docker run --rm --network none -v ./mia:/mia alpine touch /mia/nuevo",
+   "sale": "(sin decir nada)",
+   "puede": true
+  },
+  "red/red": {
+   "orden": "docker run --rm --network none alpine wget -T 3 -qO- http://172.17.0.1:8091",
+   "sale": "wget: can't connect to remote host (172.17.0.1): Network unreachable",
+   "puede": false
+  }
+ },
+ "raiz": {
+  "dueno": 0
+ },
+ "user": "ana"
+}

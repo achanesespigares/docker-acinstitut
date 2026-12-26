@@ -1,0 +1,66 @@
+{
+ "docker": "29.10.2",
+ "casos": [
+  {
+   "codigo": 0,
+   "espera": 0,
+   "orden": "docker run --rm alpine true",
+   "sale": "",
+   "que": "acaba bien"
+  },
+  {
+   "codigo": 1,
+   "espera": 1,
+   "orden": "docker run --rm python:3.14-slim python -c 1/0",
+   "sale": "Traceback (most recent call last):",
+   "que": "falla el programa"
+  },
+  {
+   "codigo": 125,
+   "espera": 125,
+   "orden": "docker run --rm --inventada alpine",
+   "sale": "unknown flag: --inventada",
+   "que": "Docker no entiende la orden"
+  },
+  {
+   "codigo": 126,
+   "espera": 126,
+   "orden": "docker run --rm alpine /etc/passwd",
+   "sale": "docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during cont",
+   "que": "lo encuentra y no puede ejecutarlo"
+  },
+  {
+   "codigo": 127,
+   "espera": 127,
+   "orden": "docker run --rm alpine sh -c noexiste",
+   "sale": "sh: line 0: noexiste: not found",
+   "que": "no encuentra el programa"
+  },
+  {
+   "codigo": 137,
+   "espera": 137,
+   "orden": "docker run --rm alpine sh -c 'sh -c '\"'\"'kill -9 $$'\"'\"'; exit $?'",
+   "sale": "Killed",
+   "que": "lo han cortado"
+  },
+  {
+   "codigo": 139,
+   "espera": 139,
+   "orden": "docker run --rm alpine sh -c 'sh -c '\"'\"'kill -SEGV $$'\"'\"'; exit $?'",
+   "sale": "Segmentation fault",
+   "que": "ha tocado memoria que no era suya"
+  },
+  {
+   "codigo": 143,
+   "espera": 143,
+   "orden": "docker run --rm alpine sh -c 'sh -c '\"'\"'kill -TERM $$'\"'\"'; exit $?'",
+   "sale": "Terminated",
+   "que": "le han pedido que acabe"
+  }
+ ],
+ "callado": {
+  "sin": 0,
+  "con": 9
+ },
+ "al_lado": "La media es 7.5"
+}
