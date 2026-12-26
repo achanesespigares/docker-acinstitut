@@ -1,0 +1,127 @@
+{
+ "docker": "29.10.2",
+ "pasos": [
+  {
+   "antes": "",
+   "quien": "",
+   "maneras": {},
+   "quedan": {
+    "volumen": [],
+    "carpeta": []
+   }
+  },
+  {
+   "antes": "",
+   "quien": "Nora 9",
+   "maneras": {
+    "nada": {
+     "orden": "docker run --rm libreta Nora 9",
+     "sale": "1 en la libreta: Nora 9"
+    },
+    "volumen": {
+     "orden": "docker run --rm -v notas:/datos libreta Nora 9",
+     "sale": "1 en la libreta: Nora 9"
+    },
+    "carpeta": {
+     "orden": "docker run --rm -v ./notas:/datos libreta Nora 9",
+     "sale": "1 en la libreta: Nora 9"
+    }
+   },
+   "quedan": {
+    "volumen": [
+     "Nora 9"
+    ],
+    "carpeta": [
+     "Nora 9"
+    ]
+   }
+  },
+  {
+   "antes": "",
+   "quien": "Marc 7",
+   "maneras": {
+    "nada": {
+     "orden": "docker run --rm libreta Marc 7",
+     "sale": "1 en la libreta: Marc 7"
+    },
+    "volumen": {
+     "orden": "docker run --rm -v notas:/datos libreta Marc 7",
+     "sale": "2 en la libreta: Nora 9, Marc 7"
+    },
+    "carpeta": {
+     "orden": "docker run --rm -v ./notas:/datos libreta Marc 7",
+     "sale": "2 en la libreta: Nora 9, Marc 7"
+    }
+   },
+   "quedan": {
+    "volumen": [
+     "Nora 9",
+     "Marc 7"
+    ],
+    "carpeta": [
+     "Nora 9",
+     "Marc 7"
+    ]
+   }
+  },
+  {
+   "antes": "docker build -t libreta .",
+   "quien": "Aisha 10",
+   "maneras": {
+    "nada": {
+     "orden": "docker run --rm libreta Aisha 10",
+     "sale": "1 notas: Aisha 10"
+    },
+    "volumen": {
+     "orden": "docker run --rm -v notas:/datos libreta Aisha 10",
+     "sale": "3 notas: Nora 9, Marc 7, Aisha 10"
+    },
+    "carpeta": {
+     "orden": "docker run --rm -v ./notas:/datos libreta Aisha 10",
+     "sale": "3 notas: Nora 9, Marc 7, Aisha 10"
+    }
+   },
+   "quedan": {
+    "volumen": [
+     "Nora 9",
+     "Marc 7",
+     "Aisha 10"
+    ],
+    "carpeta": [
+     "Nora 9",
+     "Marc 7",
+     "Aisha 10"
+    ]
+   }
+  },
+  {
+   "antes": "docker volume rm notas",
+   "quien": "Pau 5",
+   "maneras": {
+    "nada": {
+     "orden": "docker run --rm libreta Pau 5",
+     "sale": "1 notas: Pau 5"
+    },
+    "volumen": {
+     "orden": "docker run --rm -v notas:/datos libreta Pau 5",
+     "sale": "1 notas: Pau 5"
+    },
+    "carpeta": {
+     "orden": "docker run --rm -v ./notas:/datos libreta Pau 5",
+     "sale": "4 notas: Nora 9, Marc 7, Aisha 10, Pau 5"
+    }
+   },
+   "quedan": {
+    "volumen": [
+     "Pau 5"
+    ],
+    "carpeta": [
+     "Nora 9",
+     "Marc 7",
+     "Aisha 10",
+     "Pau 5"
+    ]
+   }
+  }
+ ]
+}

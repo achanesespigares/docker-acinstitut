@@ -1,0 +1,147 @@
+{
+ "docker": "29.10.2",
+ "ve": "172.31.99.1",
+ "casos": {
+  "nada/todos/tu": {
+   "orden": "docker run -d --name web medias-web",
+   "pide": "curl http://localhost:8080",
+   "sale": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+   "abre": false,
+   "dice": "",
+   "ps": "8000/tcp"
+  },
+  "nada/todos/nora": {
+   "orden": "docker run -d --name web medias-web",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "wget: can't connect to remote host (172.31.99.1): Connection refused",
+   "abre": false,
+   "dice": "",
+   "ps": "8000/tcp"
+  },
+  "nada/dentro/tu": {
+   "orden": "docker run -d --name web medias-web python web.py 127.0.0.1",
+   "pide": "curl http://localhost:8080",
+   "sale": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "8000/tcp"
+  },
+  "nada/dentro/nora": {
+   "orden": "docker run -d --name web medias-web python web.py 127.0.0.1",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "wget: can't connect to remote host (172.31.99.1): Connection refused",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "8000/tcp"
+  },
+  "bien/todos/tu": {
+   "orden": "docker run -d --name web -p 8080:8000 medias-web",
+   "pide": "curl http://localhost:8080",
+   "sale": "La media es 7.5",
+   "abre": true,
+   "dice": "Escuchando en 0.0.0.0, puerto 8000",
+   "ps": "0.0.0.0:8080->8000/tcp"
+  },
+  "bien/todos/nora": {
+   "orden": "docker run -d --name web -p 8080:8000 medias-web",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "La media es 7.5",
+   "abre": true,
+   "dice": "Escuchando en 0.0.0.0, puerto 8000",
+   "ps": "0.0.0.0:8080->8000/tcp"
+  },
+  "bien/dentro/tu": {
+   "orden": "docker run -d --name web -p 8080:8000 medias-web python web.py 127.0.0.1",
+   "pide": "curl http://localhost:8080",
+   "sale": "curl: (56) Recv failure: Connection reset by peer",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "0.0.0.0:8080->8000/tcp"
+  },
+  "bien/dentro/nora": {
+   "orden": "docker run -d --name web -p 8080:8000 medias-web python web.py 127.0.0.1",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "wget: can't connect to remote host (172.31.99.1): Connection refused",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "0.0.0.0:8080->8000/tcp"
+  },
+  "reves/todos/tu": {
+   "orden": "docker run -d --name web -p 8000:8080 medias-web",
+   "pide": "curl http://localhost:8080",
+   "sale": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+   "abre": false,
+   "dice": "Escuchando en 0.0.0.0, puerto 8000",
+   "ps": "8000/tcp, 0.0.0.0:8000->8080/tcp"
+  },
+  "reves/todos/nora": {
+   "orden": "docker run -d --name web -p 8000:8080 medias-web",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "wget: can't connect to remote host (172.31.99.1): Connection refused",
+   "abre": false,
+   "dice": "Escuchando en 0.0.0.0, puerto 8000",
+   "ps": "8000/tcp, 0.0.0.0:8000->8080/tcp"
+  },
+  "reves/dentro/tu": {
+   "orden": "docker run -d --name web -p 8000:8080 medias-web python web.py 127.0.0.1",
+   "pide": "curl http://localhost:8080",
+   "sale": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "8000/tcp, 0.0.0.0:8000->8080/tcp"
+  },
+  "reves/dentro/nora": {
+   "orden": "docker run -d --name web -p 8000:8080 medias-web python web.py 127.0.0.1",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "wget: can't connect to remote host (172.31.99.1): Connection refused",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "8000/tcp, 0.0.0.0:8000->8080/tcp"
+  },
+  "solo/todos/tu": {
+   "orden": "docker run -d --name web -p 127.0.0.1:8080:8000 medias-web",
+   "pide": "curl http://localhost:8080",
+   "sale": "La media es 7.5",
+   "abre": true,
+   "dice": "Escuchando en 0.0.0.0, puerto 8000",
+   "ps": "127.0.0.1:8080->8000/tcp"
+  },
+  "solo/todos/nora": {
+   "orden": "docker run -d --name web -p 127.0.0.1:8080:8000 medias-web",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "wget: can't connect to remote host (172.31.99.1): Connection refused",
+   "abre": false,
+   "dice": "Escuchando en 0.0.0.0, puerto 8000",
+   "ps": "127.0.0.1:8080->8000/tcp"
+  },
+  "solo/dentro/tu": {
+   "orden": "docker run -d --name web -p 127.0.0.1:8080:8000 medias-web python web.py 127.0.0.1",
+   "pide": "curl http://localhost:8080",
+   "sale": "curl: (56) Recv failure: Connection reset by peer",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "127.0.0.1:8080->8000/tcp"
+  },
+  "solo/dentro/nora": {
+   "orden": "docker run -d --name web -p 127.0.0.1:8080:8000 medias-web python web.py 127.0.0.1",
+   "pide": "wget -qO- http://172.31.99.1:8080",
+   "sale": "wget: can't connect to remote host (172.31.99.1): Connection refused",
+   "abre": false,
+   "dice": "Escuchando en 127.0.0.1, puerto 8000",
+   "ps": "127.0.0.1:8080->8000/tcp"
+  }
+ },
+ "dos": {
+  "choca": "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web2 (d9080223adbb227a1828aceecc215ea735f88231f0f92201bc97458cae09cc9b): Bind for 0.0.0.0:8080 failed: port is already allocated",
+  "codigo": 125,
+  "tabla": "NAMES     PORTS\nweb2      0.0.0.0:8081->8000/tcp\nweb       0.0.0.0:8080->8000/tcp",
+  "uno": "La media es 7.5",
+  "otro": "La media es 7.5"
+ },
+ "ip": "172.17.0.2",
+ "regla": [
+  "-A DOCKER ! -i docker0 -p tcp -m tcp --dport 8080 -j DNAT --to-destination 172.17.0.2:8000"
+ ],
+ "port": "8000/tcp -> 0.0.0.0:8080",
+ "ocupado": "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint clever_pasteur (59124996fd7d701a35ec63a0fae360aa470b2b33370489a57905400d7f8cd4a0): failed to bind host port 0.0.0.0:8080/tcp: address already in use"
+}

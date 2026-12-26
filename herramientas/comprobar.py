@@ -19,13 +19,13 @@ for f in indice:
         try: C = json.loads(cfg)
         except ValueError as e: dice(f"la configuración de {w} no se entiende ({e})"); continue
         for v in C.get("variantes") or [C]:
-            a = v.get("archivo") or C.get("archivo") or {"receta": "datos/parte2/receta.json", "pegatinas": "datos/parte2/pegatinas.json"}.get(pathlib.Path(w).stem)
+            a = v.get("archivo") or C.get("archivo") or {"receta": "datos/parte2/receta.json", "pegatinas": "datos/parte2/pegatinas.json", "sitios": "datos/parte3/sitios.json"}.get(pathlib.Path(w).stem)
             if not a: continue
             n["datos"] += 1
             if not (RAIZ / a).exists(): dice(f"faltan los datos {a}"); continue
             D = json.loads((RAIZ / a).read_text("utf-8")); pasos = D.get("pasos"); notas = v.get("notas") or C.get("notas")
             if "ejecuciones" in D: pasos = [0, *D["ejecuciones"][v.get("ejecucion", 0)]["pasos"]]
-            if re.search(r"(grafo|viaje|zonas|accion|vida|receta|pegatinas)\.mjs$", w) and pasos and notas and len(pasos) != len(notas): dice(f"{a} tiene {len(pasos)} pasos y {len(notas)} notas")
+            if re.search(r"(grafo|viaje|zonas|accion|vida|receta|pegatinas|sitios)\.mjs$", w) and pasos and notas and len(pasos) != len(notas): dice(f"{a} tiene {len(pasos)} pasos y {len(notas)} notas")
     for a in re.findall(r"^```\{literalinclude\} (\S+)", t, re.M):
         if not (p.parent / a).exists(): dice(f"falta {a}")
     prosa = re.sub(r"`[^`\n]*`", "", re.sub(r"^```.*?^```", "", t, flags=re.S | re.M))  # lo que está escrito como código no es un enlace
@@ -91,6 +91,26 @@ vale("capítulo 8: casi 70 MB y casi 30", 68 <= (I["slim"]["base"] + I["slim"]["
 vale("capítulo 8: lo de dentro", all(f"| `{k}`" in C8 and re.search(rf"\| `{re.escape(k)}`[^|]*\| {mb(b)} \|", C8) for k, b in W["dentro"] if k in ("pandas", "numpy", "numpy.libs", "tzdata")) and 'exec: "sh": executable file not found' in W["sin_terminal"])
 vale("capítulo 8: sin pandas da lo mismo y casi no añade", J["sin_pandas"]["sale"] == "2A 7.25\n2B 7.0" and J["sin_pandas"]["anade"] < 1e6 and set(J["python"].values()) == {"Python 3.14.11"} and J["trae"]["slim"] == [] and len(J["trae"]["llena"]) == 3)
 vale("capítulo 8: Go y la limpieza que no limpia", f"pesa {coma(round(J['go'][0] / 1e6, 1))} MB" in C8 and J["purga"][0] == I["slim"]["anade"] and J["taller"][0] == 0)
+# Los capítulos 9 a 12
+A = {f: json.loads((RAIZ / "datos/parte3" / f"{f}.json").read_text("utf-8")) for f in ("sitios", "datos", "puertos", "redes", "claves")}; U, PU, RE, CL = A["datos"], A["puertos"], A["redes"], A["claves"]
+C9, C10, C11, C12 = ((RAIZ / "capitulos" / f).read_text("utf-8") for f in ("09-datos.md", "10-puertos.md", "11-redes.md", "12-claves.md"))
+cuantas = [[int(p["maneras"][m]["sale"].split()[0]) for m in ("nada", "volumen", "carpeta")] for p in A["sitios"]["pasos"][1:]]; vale("capítulo 9: quién se acuerda", cuantas == [[1, 1, 1], [1, 2, 2], [1, 3, 3], [1, 1, 4]] and all(f"`{x['orden']}`" in C9 for x in A["sitios"]["pasos"][1]["maneras"].values()))
+vale("capítulo 9: parar no es borrar", U["parar"]["arrancar_otra_vez"] == "Nora 9" and "No such file" in U["parar"]["crear_otro"]); vale("capítulo 9: lo que se tapa", U["tapar"]["carpeta"] in C9 and U["tapar"]["volumen"].startswith("1 ") and U["tapar"]["dentro"] == "apunta.py" and U["lectura"] in C9)
+vale("capítulo 9: Postgres vuelve", U["postgres_vuelve"] == dict(antes="7.13", borrado="", despues="7.13", filas="4") and C9.count("`7.13`") == 2); vale("capítulo 9: las dos maneras de perderlo", U["postgres_ruta_vieja"]["estado"].startswith("Exited (1)") and "in 18+" in U["postgres_ruta_vieja"]["dice"] and U["postgres_sin_nombre"]["largo"] == 64 and U["postgres_sin_nombre"]["sigue"] and 'relation "notas" does not exist' in U["postgres_sin_nombre"]["otra_vez"])
+vale("capítulo 9: la copia vuelve", U["copia"]["codigos"] == [0, 0] and U["copia"]["vuelve"].startswith("3 ") and "not just anonymous" in U["limpiar"]); vale("capítulo 9: de quién es", U["duenos"]["sin"] == [["notas.txt", 0]] and U["duenos"]["con"] == [["notas.txt", 1000]] and "Permission denied" in U["duenos"]["falla"])
+def casos(t, D, k):      # cada combinación tiene nota, y se corta en algún sitio si y solo si no funcionó
+    w = conf(t, "prueba")[0]; enc = lambda p, c: all(x in ("*", y) for x, y in zip(p.split("/"), c.split("/"), strict=True)); r = {c: next((x for x in w["casos"] if enc(x[0], c)), None) for c in D["casos"]}
+    import itertools; return all(x and (x[1] is None) == D["casos"][c][k] for c, x in r.items()) and {"/".join(z) for z in itertools.product(*(e["opciones"] for e in w["ejes"]))} == set(D["casos"]) and all(x[0] in {y[0] for y in r.values()} for x in w["casos"])
+vale("capítulo 10: las dieciséis combinaciones", casos(C10, PU, "abre") and len(PU["casos"]) == 16 and sum(x["abre"] for x in PU["casos"].values()) == 3 and "solo funcionan tres" in C10 and PU["ve"] in C10)
+vale("capítulo 10: los mensajes", "Couldn't connect" in PU["casos"]["nada/todos/tu"]["sale"] and "reset by peer" in PU["casos"]["bien/dentro/tu"]["sale"] and all("refused" in PU["casos"][f"{k}/nora"]["sale"] for k in ("nada/todos", "bien/dentro")) and PU["casos"]["bien/todos/tu"]["dice"] in C10)
+vale("capítulo 10: dos a la vez", PU["dos"]["choca"].split("): ")[1] in C10 and "address already in use" in PU["ocupado"] and PU["dos"]["tabla"] in C10 and PU["dos"]["uno"] == PU["dos"]["otro"] == "La media es 7.5"); vale("capítulo 10: la regla", PU["regla"][0] in C10 and C10.count(PU["ip"]) >= 4 and PU["casos"]["nada/todos/tu"]["ps"] == "8000/tcp")
+vale("capítulo 11: las nueve combinaciones", casos(C11, RE, "contesta") and len(RE["casos"]) == 9 and sum(x["contesta"] for x in RE["casos"].values()) == 3 and "contestan tres" in C11)
+vale("capítulo 11: los tres mensajes", all(m in RE["casos"][c]["sale"] and f"`{m}`" in C11 for m, c in (('could not translate host name "db"', "defecto/nombre"), ("Connection refused", "misma/aqui"), ("timeout expired", "distinta/numero"))))
+vale("capítulo 11: cambia el número y no el nombre", f"`{RE['cambia']['antes']}` | Contesta" in C11 and f"`{RE['cambia']['despues']}` | Contesta" in C11 and RE["cambia"]["antes"] != RE["cambia"]["despues"] and RE["cambia"]["por_nombre"] == "7.13" and RE["cambia"]["desde_fuera"] in C11)
+vale("capítulo 11: la agenda", RE["quien"]["resolv"] == ["nameserver 127.0.0.11"] and all(f"Address: {i}" in RE["alias"]["dice"] and f"Address: {i}" in C11 for i in RE["alias"]["ips"]) and RE["dos_redes"] == ["7.13", "7.13"]); vale("capítulo 11: tu ordenador", RE["ordenador"]["sin"].split(": ", 1)[1] in C11 and RE["ordenador"]["con"].startswith("hola"))
+corte = lambda k: re.findall(r"Corte: (\d+)|Pasan: (.*)", CL["corte"][k]); y = lambda l: " y ".join([", ".join(l[:-1]), l[-1]] if len(l) > 1 else l); vale("capítulo 12: quién gana", all(f"| {f'`{k}`' if k else 'Nada'} | {corte(k)[0][0]} | {y(corte(k)[1][1].split(', '))} |" in C12 for k in CL["corte"] if "mucho" not in k) and CL["corte"]["-e CORTE=mucho"].split(": ", 1)[1] in C12)
+ve = {k: {s for s, l in x["ve"].items() if l} for k, x in CL["maneras"].items()}; vale("capítulo 12: dónde se lee", ve == dict(env={"imagen", "inspect", "env"}, arg={"imagen", "historial"}, e={"inspect", "env", "historial"}, envfile={"inspect", "env"}, archivo=set()) and set(conf(C12, "fuga")[0]["maneras"]) == set(ve) and CL["maneras"]["archivo"]["lee"] == CL["clave"] and CL["clave"] in C12)
+vale("capítulo 12: Postgres con _FILE", CL["postgres"]["buena"] == "dentro" and 'password authentication failed for user "postgres"' in CL["postgres"]["mala"] and 'password authentication failed for user "postgres"' in C12 and not CL["postgres"]["inspect"]); vale("capítulo 12: el secreto de construcción", CL["construir"]["dice"] == [str(CL["construir"]["largo"]), "ls: /run/secrets: No such file or directory"] and f"sus {CL['construir']['largo']} letras" in C12 and not CL["construir"]["en_imagen"] and not CL["construir"]["historia"])
 if (RAIZ / "CITATION.cff").exists():      # se añaden al publicar la primera versión
     dicen = {"CITATION.cff": re.findall(r"^\s*version: (\S+)", (RAIZ / "CITATION.cff").read_text("utf-8"), re.M), **{a: [json.loads((RAIZ / a).read_text("utf-8"))["version"]] for a in (".zenodo.json", "package.json")}}
     if len({v for vs in dicen.values() for v in vs}) != 1: mal.append(f"la versión no es la misma en todos los sitios: {dicen}")

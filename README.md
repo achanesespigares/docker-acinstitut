@@ -1,6 +1,6 @@
 # Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor
 
-Libro de la colección «Mirar y ver» (AC Institut), hecho con Jupyter Book 2 (motor MyST). Se leerá en <https://docker.antonychanes.com>. En marcha: de momento tiene las partes I y II.
+Libro de la colección «Mirar y ver» (AC Institut), hecho con Jupyter Book 2 (motor MyST). Se leerá en <https://docker.antonychanes.com>. En marcha: de momento tiene las partes I, II y III.
 
 ```
 capitulos/                un fichero por capítulo
@@ -14,19 +14,25 @@ widgets/receta.mjs        la receta crece línea a línea, y qué contesta cada 
 widgets/clasifica.mjs     cada cosa, a uno de dos sitios
 widgets/pegatinas.mjs     dos ordenadores y un registro: qué imagen lleva cada etiqueta
 widgets/pesos.mjs         cuánto pesa cada manera de hacer la misma imagen, con apuesta
+widgets/sitios.mjs        la misma orden sin nada, con un volumen y con una carpeta
+widgets/prueba.mjs        eliges cómo lo montas, dices si funcionará y ves dónde se corta
+widgets/fuga.mjs          en qué sitios se puede leer una clave, según cómo la des
 programas/01/             los programas del capítulo 1
 programas/05/ a 08/       las recetas y los programas de la parte II
+programas/09/ a 12/       los de la parte III
 datos/parte1/             lo que contestó Docker en los capítulos 1 a 4
 datos/capas/              lo que hizo Docker al construir las del capítulo 6
 datos/parte2/             lo de los capítulos 5, 7 y 8, y lo que afirman sus ejercicios
+datos/parte3/             lo de los capítulos 9 a 12
 herramientas/graba.py     construye y graba (vacía antes la caché de construcción de Docker)
 herramientas/graba_parte1.py  ejecuta y graba lo de los capítulos 1 a 4
 herramientas/graba_parte2.py  lo de los capítulos 5, 7 y 8 (necesita un segundo motor de Docker: está explicado dentro)
+herramientas/graba_parte3.py  lo de los capítulos 9 a 12 (también con el segundo motor)
 herramientas/comprobar.py lo que afirman los capítulos, contra lo grabado
 herramientas/vista.py     vista previa en una sola página, sin MyST
 ```
 
-Ningún resultado se escribe a mano. Al subir de versión de Docker: `python3 herramientas/graba_parte1.py`, `python3 herramientas/graba.py` y `python3 herramientas/graba_parte2.py`, y después `python3 herramientas/comprobar.py`.
+Ningún resultado se escribe a mano. Al subir de versión de Docker: `python3 herramientas/graba_parte1.py`, `python3 herramientas/graba.py`, `python3 herramientas/graba_parte2.py` y `python3 herramientas/graba_parte3.py`, y después `python3 herramientas/comprobar.py`.
 
 ## Licencia
 

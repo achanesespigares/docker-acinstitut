@@ -1,0 +1,26 @@
+// fuga.mjs · Das la clave de una manera, dices dónde se podrá leer y ves lo que apareció al buscarla (libro de Docker y Kubernetes · AC Institut)
+// Se ha buscado de verdad en cada sitio: está en datos/parte3/claves.json y lo graba herramientas/graba_parte3.py. La clave es inventada.
+// Directiva: {"titulo":"…","etiqueta":"…","idea":"…","maneras":{"env":{"nombre":"En la receta","nota":"…"}}}
+import { esc, md, lee, marco, trae, carga } from "./base.mjs";
+const CSS = `
+.fu-m .mv-b{ border-radius:6px; min-height:44px; } .fu-t pre{ margin:0; padding:10px 12px; background:var(--fondo); border:0; border-radius:0; font:500 13px/1.6 var(--mono); color:var(--tinta); white-space:pre-wrap; overflow-wrap:anywhere; min-height:8.6em; } .fu-t mark, .fu-s mark{ background:var(--acento); color:#fff; padding:1px 3px; border-radius:3px; } .fu-t i{ font:400 14px/1.6 var(--texto); color:var(--banda); }
+.fu-s{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } @container (max-width:560px){ .fu-s{ grid-template-columns:minmax(0,1fr); } } .fu-s button{ text-align:left; font:400 14px/1.4 var(--texto); color:var(--tinta); background:#fff; border:2px solid var(--fila); border-radius:8px; padding:12px; min-height:7.2em; cursor:pointer; display:flex; flex-direction:column; gap:6px; } .fu-s button:disabled{ cursor:default; } .fu-s b{ font:700 14.5px/1.3 var(--titulo); }
+.fu-s button[aria-pressed=true]{ border-color:var(--tinta); box-shadow:0 0 0 2px var(--tinta); } .fu-s .se{ border-color:var(--acento); background:var(--rosa); } .fu-s .no{ border-color:var(--verde); background:var(--verdef); } .mv .fu-s code{ background:none; padding:0; font:500 12.5px/1.5 var(--mono); overflow-wrap:anywhere; } .fu-s em{ font:600 13px/1.3 var(--titulo); font-style:normal; }
+`;
+const S = { imagen: ["En la imagen", "Quien la descargue y mire `docker history`"], inspect: ["En `docker inspect`", "Quien pueda usar Docker en ese ordenador"], env: ["En `env`, dentro del contenedor", "Cualquier programa que se ejecute dentro"], historial: ["En el historial de tu terminal", "Quien se siente en tu ordenador y pulse la flecha hacia arriba"] };
+function monta(C, D, el) {
+  const W = Object.keys(C.maneras), R = new Map(), marca = t => esc(t).split(esc(D.clave)).join("<mark>" + esc(D.clave) + "</mark>"); let w = W[0], dice = new Set();
+  const q = marco(el, C, CSS, '<div class="mv-fila fu-m" role="group" aria-label="Cómo das la clave">' + W.map(k => '<button type="button" class="mv-b" data-w="' + k + '">' + esc(C.maneras[k].nombre) + "</button>").join("") + '</div><div class="mv-caja fu-t"><div class="mv-barra"><span>Lo que escribes</span><span>Docker ' + esc(D.docker) + '</span></div><pre></pre></div><p class="mv-narr" aria-live="polite"></p><div class="fu-s"></div><div class="mv-fila"><button type="button" class="mv-b prim fu-c">Comprobar</button><button type="button" class="mv-b mv-proy" title="Pantalla completa, para clase">Proyectar</button><span class="mv-cuenta"></span></div>');
+  const donde = k => Object.keys(S).filter(s => D.maneras[k].ve[s].length);
+  function pinta() {
+    const x = D.maneras[w], v = R.has(w), hay = donde(w), falta = v ? hay.filter(s => !R.get(w).has(s)) : [], sobra = v ? [...R.get(w)].filter(s => !hay.includes(s)) : [];
+    el.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.w === w)));
+    const largo = x.receta.length > 2; q(".fu-t pre").innerHTML = (largo ? "<i>En el Dockerfile:</i>\n" + marca(x.receta.slice(1, -1).join("\n")) + "\n\n" : "") + "<i>En la terminal:</i>\n$ " + marca(x.escrito) + (w === "envfile" ? "\n\n<i>En .env, un archivo de tu carpeta:</i>\n" + marca("CLAVE=" + D.clave) : w === "archivo" ? "\n\n<i>En clave.txt, un archivo de tu carpeta:</i>\n" + marca(D.clave) : "");
+    q(".mv-narr").innerHTML = md(v ? (falta.length + sobra.length ? "**Casi.** " : "**Justo.** ") + C.maneras[w].nota : "**Dilo tú.** ¿En qué sitios se podrá leer la clave? Toca los que creas. Si crees que en ninguno, comprueba sin tocar nada.");
+    q(".fu-s").innerHTML = Object.entries(S).map(([s, [t, quien]]) => '<button type="button" data-s="' + s + '" aria-pressed="' + (!v && dice.has(s)) + '" class="' + (v ? x.ve[s].length ? "se" : "no" : "") + '"' + (v ? " disabled" : "") + "><b>" + md(t) + "</b>" + (v ? x.ve[s].length ? "<em>Se lee</em><code>" + marca(x.ve[s][0]) + "</code>" : "<em>No aparece</em>" : "<span>" + md(quien) + "</span>") + "</button>").join("");
+    q(".fu-c").disabled = v; const n = [...R].filter(([k, r]) => donde(k).length === r.size && donde(k).every(s => r.has(s))).length; el.querySelector(".mv-cuenta").textContent = R.size ? n + (n === 1 ? " acierto" : " aciertos") + " de " + R.size : W.length + " maneras";
+  }
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.w) { w = b.dataset.w; dice = new Set(); pinta(); } else if (b.dataset.s) { const s = b.dataset.s; dice.has(s) ? dice.delete(s) : dice.add(s); b.setAttribute("aria-pressed", String(dice.has(s))); } else if (b.classList.contains("fu-c")) { R.set(w, new Set(dice)); pinta(); } });
+  pinta();
+}
+export default { render({ model, el }) { const C = lee(model, ["maneras"]); carga(el, trae("datos/parte3/claves.json"), D => { el.textContent = ""; monta(C, D, el); }); } };

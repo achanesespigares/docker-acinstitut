@@ -1,0 +1,86 @@
+{
+ "docker": "29.10.2",
+ "casos": {
+  "defecto/aqui": {
+   "orden": "docker run --rm … psql -h localhost",
+   "sale": "psql: error: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?",
+   "contesta": false,
+   "ip": "172.17.0.2"
+  },
+  "defecto/nombre": {
+   "orden": "docker run --rm … psql -h db",
+   "sale": "psql: error: could not translate host name \"db\" to address: Name does not resolve",
+   "contesta": false,
+   "ip": "172.17.0.2"
+  },
+  "defecto/numero": {
+   "orden": "docker run --rm … psql -h 172.17.0.2",
+   "sale": "7.13",
+   "contesta": true,
+   "ip": "172.17.0.2"
+  },
+  "misma/aqui": {
+   "orden": "docker run --rm --network academia … psql -h localhost",
+   "sale": "psql: error: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?",
+   "contesta": false,
+   "ip": "172.18.0.2"
+  },
+  "misma/nombre": {
+   "orden": "docker run --rm --network academia … psql -h db",
+   "sale": "7.13",
+   "contesta": true,
+   "ip": "172.18.0.2"
+  },
+  "misma/numero": {
+   "orden": "docker run --rm --network academia … psql -h 172.18.0.2",
+   "sale": "7.13",
+   "contesta": true,
+   "ip": "172.18.0.2"
+  },
+  "distinta/aqui": {
+   "orden": "docker run --rm --network otra … psql -h localhost",
+   "sale": "psql: error: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?",
+   "contesta": false,
+   "ip": "172.18.0.2"
+  },
+  "distinta/nombre": {
+   "orden": "docker run --rm --network otra … psql -h db",
+   "sale": "psql: error: could not translate host name \"db\" to address: Name does not resolve",
+   "contesta": false,
+   "ip": "172.18.0.2"
+  },
+  "distinta/numero": {
+   "orden": "docker run --rm --network otra … psql -h 172.18.0.2",
+   "sale": "psql: error: connection to server at \"172.18.0.2\", port 5432 failed: timeout expired",
+   "contesta": false,
+   "ip": "172.18.0.2"
+  }
+ },
+ "cambia": {
+  "antes": "172.18.0.2",
+  "despues": "172.18.0.3",
+  "por_nombre": "7.13",
+  "desde_fuera": "curl: (7) Failed to connect to localhost port 5432 after 0 ms: Couldn't connect to server"
+ },
+ "quien": {
+  "resolv": [
+   "nameserver 127.0.0.11"
+  ],
+  "db": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\nNon-authoritative answer:\n\nNon-authoritative answer:\nName:\tdb\nAddress: 172.18.0.3"
+ },
+ "alias": {
+  "ips": [
+   "172.18.0.2",
+   "172.18.0.4"
+  ],
+  "dice": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\nNon-authoritative answer:\nName:\tweb\nAddress: 172.18.0.2\nName:\tweb\nAddress: 172.18.0.4\n\nNon-authoritative answer:"
+ },
+ "dos_redes": [
+  "7.13",
+  "7.13"
+ ],
+ "ordenador": {
+  "sin": "wget: bad address 'host.docker.internal:8090'",
+  "con": "hola desde tu ordenador"
+ }
+}

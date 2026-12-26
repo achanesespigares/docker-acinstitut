@@ -47,7 +47,7 @@ for parte, fs in PARTES:
     if parte: nav.append(f"<b>{parte}</b>")
     for f in fs:
         t = (RAIZ / ("index.md" if f == "index" else f"capitulos/{f}.md")).read_text()
-        _, fm, cuerpo = t.split("---\n", 2); cuerpo = re.sub(r"(?<![\\$\w])\$([^$\n]+?)\$(?!\w)", lambda m: mate(m[1]), cuerpo)
+        _, fm, cuerpo = t.split("---\n", 2); cuerpo = re.sub(r"(`[^`\n]+`)|(?<![\\$\w])\$([^$\n]+?)\$(?!\w)", lambda m: m[1] or mate(m[2]), cuerpo)
         d = {k: v.strip().strip('"') for k, v in re.findall(r"^(\w+):(.*)$", fm, re.M)}
         h = bloques(cuerpo.split("\n"))
         h = re.sub(r'href="(?:capitulos/)?(\d\d-[\w-]+)\.md"', r'href="#c-\1"', h)
@@ -67,7 +67,7 @@ for c in ("widgets", "datos"): shutil.copytree(RAIZ / c, SAL / c, dirs_exist_ok=
 (SAL / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Docker y Kubernetes</title>
-<meta name="claude:search" content="Partes I y II de un libro de Docker y Kubernetes en español: por qué un programa funciona en un ordenador y en otro no, qué instalar, el primer contenedor, qué hay por dentro y por fuera, y cómo se hace una imagen: la receta, las capas, los nombres y el tamaño. Con visualizadores hechos con construcciones de verdad, ejercicios y solucionario.">
+<meta name="claude:search" content="Partes I a III de un libro de Docker y Kubernetes en español: por qué un programa funciona en un ordenador y en otro no, qué instalar, el primer contenedor, qué hay por dentro y por fuera, y cómo se hace una imagen: la receta, las capas, los nombres y el tamaño. También dónde guardar los datos, los puertos, las redes y las contraseñas. Con visualizadores hechos con construcciones de verdad, ejercicios y solucionario.">
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Arimo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 :root{{color-scheme:light dark;--bg:light-dark(#fff,#161214);--ink:light-dark(#111,#f1ecee);--mut:light-dark(#555,#b9b0b4);--ac:light-dark(#7A1F36,#e79aad);--sua:light-dark(#F6F0EE,#2a2024);--lin:light-dark(#d4d4d4,#443a3e);--cod:light-dark(#f4f4f4,#211b1e)}}
@@ -94,7 +94,7 @@ li{{margin:.35em 0}}footer{{display:flex;justify-content:space-between;gap:20px;
 @media(max-width:860px){{main{{display:block}}header button{{display:block}}.pil{{display:none}}header{{padding:8px 14px;gap:10px}}header svg{{height:28px}}header strong{{margin-right:auto;font-size:16px;line-height:1.2}}nav{{display:none;position:static;max-height:none}}nav.on{{display:block}}nav a{{padding:11px 8px}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}}}
 </style></head><body>
-<header>{logo}<strong>Docker y Kubernetes</strong><span class="pil">Partes I y II</span><button>Capítulos</button></header>
+<header>{logo}<strong>Docker y Kubernetes</strong><span class="pil">Partes I a III</span><button>Capítulos</button></header>
 <main><nav aria-label="Capítulos">{"".join(nav)}</nav><div>{"".join(arts)}</div></main>
 <script type="module">
 {" ".join(f'import {w} from "./widgets/{w}.mjs";' for w in WS)}

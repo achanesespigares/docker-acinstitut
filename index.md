@@ -10,7 +10,7 @@ Docker mete un programa en una caja con todo lo que necesita. Kubernetes la mant
 ```
 
 :::{note} El libro está empezando
-De momento tiene las dos primeras: qué es un contenedor, que empieza en [«En mi ordenador funciona»](capitulos/01-funciona.md), y cómo se hace una imagen, que empieza en [escribir la receta](capitulos/05-receta.md). Serán 27 capítulos en seis partes. Todo se ejecuta con **Docker 29.10**, y lo que cambia con los meses lleva su fecha.
+De momento tiene las tres primeras: qué es un contenedor, que empieza en [«En mi ordenador funciona»](capitulos/01-funciona.md), cómo se hace una imagen, que empieza en [escribir la receta](capitulos/05-receta.md), y los datos, las redes y los ajustes, que empieza en [lo que se pierde](capitulos/09-datos.md). Serán 27 capítulos en seis partes. Todo se ejecuta con **Docker 29.10**, y lo que cambia con los meses lleva su fecha.
 
 Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 :::

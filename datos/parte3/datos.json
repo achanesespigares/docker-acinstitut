@@ -1,0 +1,54 @@
+{
+ "docker": "29.10.2",
+ "postgres": "postgres (PostgreSQL) 19.0",
+ "parar": {
+  "arrancar_otra_vez": "Nora 9",
+  "crear_otro": "cat: can't open '/nota.txt': No such file or directory"
+ },
+ "tapar": {
+  "carpeta": "python: can't open file '/app/apunta.py': [Errno 2] No such file or directory",
+  "volumen": "1 en la libreta: Nora 9",
+  "dentro": "apunta.py"
+ },
+ "lectura": "OSError: [Errno 30] Read-only file system: '/datos/notas.txt'",
+ "duenos": {
+  "sin": [
+   [
+    "notas.txt",
+    0
+   ]
+  ],
+  "falla": "sh: 1: cannot create suya/notas.txt: Permission denied",
+  "codigo": 2,
+  "con": [
+   [
+    "notas.txt",
+    1000
+   ]
+  ]
+ },
+ "postgres_vuelve": {
+  "antes": "7.13",
+  "borrado": "",
+  "despues": "7.13",
+  "filas": "4"
+ },
+ "postgres_sin_nombre": {
+  "largo": 64,
+  "sigue": true,
+  "otra_vez": "ERROR:  relation \"notas\" does not exist\nLINE 1: select * from notas\n                      ^"
+ },
+ "postgres_ruta_vieja": {
+  "estado": "Exited (1) 4 seconds ago",
+  "dice": "Error: in 18+, these Docker images are configured to store database data in a\n       format which is compatible with \"pg_ctlcluster\" (specifically, using\n       major-version-specific directory names).  This better reflects how\n       PostgreSQL itself works, and how upgrades are to be performed.\n\n       See also https://github.com/docker-library/postgres/pull/1259\n\n       Counter to that, there appears to be PostgreSQL data in:\n         /var/lib/postgresql/data (unused mount/volume)\n\n       This is usually the result of upgrading the Docker image without\n       upgrading the underlying database using \"pg_upgrade\" (which requires both\n       versions).\n\n       The suggested container configuration for 18+ is to place a single mount\n       at /var/lib/postgresql which will then place PostgreSQL data in a\n       subdirectory, allowing usage of \"pg_upgrade --link\" without mount point\n       boundary issues.\n\n       See https://github.com/docker-library/postgres/issues/37 for a (long)\n       discussion around this process, and suggestions for how to do so."
+ },
+ "copia": {
+  "codigos": [
+   0,
+   0
+  ],
+  "bytes": 147,
+  "vuelve": "3 en la libreta: Nora 9, Marc 7, Aisha 10"
+ },
+ "limpiar": "Usage:  docker volume prune [OPTIONS]\n\nRemove unused local volumes\n\nOptions:\n  -a, --all             Remove all unused volumes, not just anonymous ones\n      --filter filter   Provide filter values (e.g. \"label=<label>\")\n  -f, --force           Do not prompt for confirmation"
+}

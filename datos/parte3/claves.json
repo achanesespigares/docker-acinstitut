@@ -1,0 +1,125 @@
+{
+ "docker": "29.10.2",
+ "clave": "azul-42-inventada",
+ "maneras": {
+  "env": {
+   "receta": [
+    "FROM alpine",
+    "ENV CLAVE=azul-42-inventada",
+    "CMD [\"sleep\", \"1000\"]"
+   ],
+   "escrito": "docker run -d caja",
+   "ve": {
+    "imagen": [
+     "ENV CLAVE=azul-42-inventada"
+    ],
+    "inspect": [
+     "\"CLAVE=azul-42-inventada\""
+    ],
+    "env": [
+     "CLAVE=azul-42-inventada"
+    ],
+    "historial": []
+   },
+   "lee": ""
+  },
+  "arg": {
+   "receta": [
+    "FROM alpine",
+    "ARG CLAVE",
+    "RUN test -n \"$CLAVE\"",
+    "CMD [\"sleep\", \"1000\"]"
+   ],
+   "escrito": "docker build --build-arg CLAVE=azul-42-inventada -t caja .",
+   "ve": {
+    "imagen": [
+     "RUN |1 CLAVE=azul-42-inventada /bin/sh -c test -n \"$CLAVE\"",
+     "ARG CLAVE=azul-42-inventada"
+    ],
+    "inspect": [],
+    "env": [],
+    "historial": [
+     "docker build --build-arg CLAVE=azul-42-inventada -t caja ."
+    ]
+   },
+   "lee": ""
+  },
+  "e": {
+   "receta": [
+    "FROM alpine",
+    "CMD [\"sleep\", \"1000\"]"
+   ],
+   "escrito": "docker run -d -e CLAVE=azul-42-inventada caja",
+   "ve": {
+    "imagen": [],
+    "inspect": [
+     "\"CLAVE=azul-42-inventada\""
+    ],
+    "env": [
+     "CLAVE=azul-42-inventada"
+    ],
+    "historial": [
+     "docker run -d -e CLAVE=azul-42-inventada caja"
+    ]
+   },
+   "lee": ""
+  },
+  "envfile": {
+   "receta": [
+    "FROM alpine",
+    "CMD [\"sleep\", \"1000\"]"
+   ],
+   "escrito": "docker run -d --env-file .env caja",
+   "ve": {
+    "imagen": [],
+    "inspect": [
+     "\"CLAVE=azul-42-inventada\""
+    ],
+    "env": [
+     "CLAVE=azul-42-inventada"
+    ],
+    "historial": []
+   },
+   "lee": ""
+  },
+  "archivo": {
+   "receta": [
+    "FROM alpine",
+    "CMD [\"sleep\", \"1000\"]"
+   ],
+   "escrito": "docker run -d -v ./clave.txt:/run/secrets/clave:ro caja",
+   "ve": {
+    "imagen": [],
+    "inspect": [],
+    "env": [],
+    "historial": []
+   },
+   "lee": "azul-42-inventada"
+  }
+ },
+ "corte": {
+  "": "Corte: 5.0\nPasan: Lucía, Marc, Aisha",
+  "-e CORTE=7": "Corte: 7.0\nPasan: Lucía, Aisha",
+  "--env-file examen.env": "Corte: 9.0\nPasan: Aisha",
+  "--env-file examen.env -e CORTE=7": "Corte: 7.0\nPasan: Lucía, Aisha",
+  "-e CORTE=mucho": "ValueError: could not convert string to float: 'mucho'"
+ },
+ "postgres": {
+  "buena": "dentro",
+  "mala": "psql: error: connection to server at \"db\" (172.18.0.2), port 5432 failed: FATAL:  password authentication failed for user \"postgres\"",
+  "inspect": false,
+  "env": [
+   "POSTGRES_PASSWORD_FILE=/run/secrets/clave"
+  ],
+  "sin_clave": "Error: Database is uninitialized and superuser password is not specified.\n       You must specify POSTGRES_PASSWORD to a non-empty value for the\n       superuser. For example, \"-e POSTGRES_PASSWORD=password\" on \"docker run\".\n\n       You may also use \"POSTGRES_HOST_AUTH_METHOD=trust\" to allow all\n       connections without a password. This is *not* recommended.\n\n       See PostgreSQL documentation about \"trust\":\n       https://www.postgresql.org/docs/current/auth-trust.html"
+ },
+ "construir": {
+  "dice": [
+   "17",
+   "ls: /run/secrets: No such file or directory"
+  ],
+  "en_imagen": false,
+  "historia": 0,
+  "largo": 17
+ }
+}
