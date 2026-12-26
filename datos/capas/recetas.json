@@ -1,0 +1,514 @@
+{
+ "docker": "29.10.2",
+ "base": 135909376,
+ "receta-1": {
+  "receta": [
+   "FROM python:3.14-slim",
+   "WORKDIR /app",
+   "COPY . .",
+   "RUN pip install -r requirements.txt",
+   "CMD [\"python\", \"notas.py\"]"
+  ],
+  "primera": {
+   "pasos": [
+    {
+     "orden": "FROM python:3.14-slim",
+     "estado": "guardada",
+     "seg": 0
+    },
+    {
+     "orden": "WORKDIR /app",
+     "estado": "hecha",
+     "seg": 0.0
+    },
+    {
+     "orden": "COPY . .",
+     "estado": "hecha",
+     "seg": 0.0
+    },
+    {
+     "orden": "RUN pip install -r requirements.txt",
+     "estado": "hecha",
+     "seg": 10.8
+    }
+   ],
+   "guardar": 7.7,
+   "total": 18.8
+  },
+  "cambios": {
+   "nada": {
+    "nombre": "Nada",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "guardada",
+      "seg": 0
+     }
+    ],
+    "guardar": 0.1,
+    "total": 0.3
+   },
+   "programa": {
+    "nombre": "Una palabra de notas.py",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "hecha",
+      "seg": 11.0
+     }
+    ],
+    "guardar": 7.4,
+    "total": 18.6
+   },
+   "datos": {
+    "nombre": "Una nota de notas.csv",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.1
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "hecha",
+      "seg": 10.5
+     }
+    ],
+    "guardar": 7.5,
+    "total": 18.3
+   },
+   "lista": {
+    "nombre": "Una librería más en requirements.txt",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.1
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "hecha",
+      "seg": 11.0
+     }
+    ],
+    "guardar": 8.0,
+    "total": 19.3
+   },
+   "apuntes": {
+    "nombre": "apuntes.txt, que el programa no usa",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.1
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "hecha",
+      "seg": 10.6
+     }
+    ],
+    "guardar": 7.6,
+    "total": 18.5
+   },
+   "tocar": {
+    "nombre": "Solo la fecha de notas.py",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "guardada",
+      "seg": 0
+     }
+    ],
+    "guardar": 0.0,
+    "total": 0.2
+   }
+  },
+  "sale": "Notas de la academia\ngrupo\n2A    7.25\n2B    7.00\nName: nota, dtype: float64\n",
+  "capas": [
+   {
+    "orden": "WORKDIR /app",
+    "bytes": 8192
+   },
+   {
+    "orden": "COPY . .",
+    "bytes": 28672
+   },
+   {
+    "orden": "RUN pip install -r requirements.txt",
+    "bytes": 200052736
+   },
+   {
+    "orden": "CMD [\"python\" \"notas.py\"]",
+    "bytes": 0
+   }
+  ],
+  "ignora": {
+   "nombre": "apuntes.txt, con .dockerignore",
+   "pasos": [
+    {
+     "orden": "FROM python:3.14-slim",
+     "estado": "guardada",
+     "seg": 0
+    },
+    {
+     "orden": "WORKDIR /app",
+     "estado": "guardada",
+     "seg": 0
+    },
+    {
+     "orden": "COPY . .",
+     "estado": "guardada",
+     "seg": 0
+    },
+    {
+     "orden": "RUN pip install -r requirements.txt",
+     "estado": "guardada",
+     "seg": 0
+    }
+   ],
+   "guardar": 0.0,
+   "total": 0.3
+  }
+ },
+ "receta-2": {
+  "receta": [
+   "FROM python:3.14-slim",
+   "WORKDIR /app",
+   "COPY requirements.txt .",
+   "RUN pip install -r requirements.txt",
+   "COPY . .",
+   "CMD [\"python\", \"notas.py\"]"
+  ],
+  "primera": {
+   "pasos": [
+    {
+     "orden": "FROM python:3.14-slim",
+     "estado": "guardada",
+     "seg": 0
+    },
+    {
+     "orden": "WORKDIR /app",
+     "estado": "guardada",
+     "seg": 0
+    },
+    {
+     "orden": "COPY requirements.txt .",
+     "estado": "hecha",
+     "seg": 0.1
+    },
+    {
+     "orden": "RUN pip install -r requirements.txt",
+     "estado": "hecha",
+     "seg": 10.3
+    },
+    {
+     "orden": "COPY . .",
+     "estado": "hecha",
+     "seg": 0.0
+    }
+   ],
+   "guardar": 7.5,
+   "total": 18.2
+  },
+  "cambios": {
+   "nada": {
+    "nombre": "Nada",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY requirements.txt .",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "guardada",
+      "seg": 0
+     }
+    ],
+    "guardar": 0.1,
+    "total": 0.3
+   },
+   "programa": {
+    "nombre": "Una palabra de notas.py",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY requirements.txt .",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.0
+     }
+    ],
+    "guardar": 0.1,
+    "total": 0.3
+   },
+   "datos": {
+    "nombre": "Una nota de notas.csv",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY requirements.txt .",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.0
+     }
+    ],
+    "guardar": 0.1,
+    "total": 0.3
+   },
+   "lista": {
+    "nombre": "Una librería más en requirements.txt",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY requirements.txt .",
+      "estado": "hecha",
+      "seg": 0.0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "hecha",
+      "seg": 11.1
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.0
+     }
+    ],
+    "guardar": 7.9,
+    "total": 19.4
+   },
+   "apuntes": {
+    "nombre": "apuntes.txt, que el programa no usa",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY requirements.txt .",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "hecha",
+      "seg": 0.2
+     }
+    ],
+    "guardar": 0.1,
+    "total": 0.6
+   },
+   "tocar": {
+    "nombre": "Solo la fecha de notas.py",
+    "pasos": [
+     {
+      "orden": "FROM python:3.14-slim",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "WORKDIR /app",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY requirements.txt .",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "RUN pip install -r requirements.txt",
+      "estado": "guardada",
+      "seg": 0
+     },
+     {
+      "orden": "COPY . .",
+      "estado": "guardada",
+      "seg": 0
+     }
+    ],
+    "guardar": 0.1,
+    "total": 0.3
+   }
+  },
+  "sale": "Notas de la academia\ngrupo\n2A    7.25\n2B    7.00\nName: nota, dtype: float64\n",
+  "capas": [
+   {
+    "orden": "WORKDIR /app",
+    "bytes": 8192
+   },
+   {
+    "orden": "COPY requirements.txt .",
+    "bytes": 12288
+   },
+   {
+    "orden": "RUN pip install -r requirements.txt",
+    "bytes": 200052736
+   },
+   {
+    "orden": "COPY . .",
+    "bytes": 24576
+   },
+   {
+    "orden": "CMD [\"python\" \"notas.py\"]",
+    "bytes": 0
+   }
+  ]
+ },
+ "comunes": {
+  "una": 9,
+  "otra": 10,
+  "iguales": 7,
+  "base": 6,
+  "workdir": true
+ }
+}

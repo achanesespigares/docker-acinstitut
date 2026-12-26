@@ -1,0 +1,51 @@
+{
+ "docker": "29.10.2",
+ "borrar-2": {
+  "receta": [
+   "FROM python:3.14-slim",
+   "RUN head -c 50000000 /dev/urandom > datos.zip",
+   "RUN rm datos.zip"
+  ],
+  "base": 135909376,
+  "capas": [
+   {
+    "orden": "RUN head -c 50000000 /dev/urandom > datos.zip",
+    "bytes": 50008064
+   },
+   {
+    "orden": "RUN rm datos.zip",
+    "bytes": 4096
+   }
+  ],
+  "total": 185921536,
+  "esta": "ls: cannot access 'datos.zip': No such file or directory"
+ },
+ "borrar-1": {
+  "receta": [
+   "FROM python:3.14-slim",
+   "RUN head -c 50000000 /dev/urandom > datos.zip && rm datos.zip"
+  ],
+  "base": 135909376,
+  "capas": [
+   {
+    "orden": "RUN head -c 50000000 /dev/urandom > datos.zip && rm datos.zip",
+    "bytes": 4096
+   }
+  ],
+  "total": 135913472,
+  "esta": "ls: cannot access 'datos.zip': No such file or directory"
+ },
+ "clave": {
+  "receta": [
+   "FROM python:3.14-slim",
+   "COPY clave.txt .",
+   "RUN rm clave.txt"
+  ],
+  "dentro": "cat: clave.txt: No such file or directory",
+  "capa": "clave-inventada-1234"
+ },
+ "fecha": {
+  "primera": "Sat Dec 26 15:02:33 UTC 2026",
+  "segunda": "Sat Dec 26 15:02:33 UTC 2026"
+ }
+}

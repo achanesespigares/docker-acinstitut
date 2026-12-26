@@ -1,0 +1,29 @@
+---
+title: Mirar y ver · Docker y Kubernetes
+subtitle: cómo piensa un contenedor
+---
+
+Docker mete un programa en una caja con todo lo que necesita. Kubernetes la mantiene en marcha. Este libro enseña lo que pasa por dentro, con ejecuciones de verdad.
+
+```{anywidget} ./widgets/rutas.mjs
+{}
+```
+
+:::{note} El libro está empezando
+De momento tiene el capítulo piloto: [las capas](capitulos/06-capas.md). Serán 25 capítulos en seis partes. Todo se ejecuta con **Docker 29.10**, y lo que cambia con los meses lleva su fecha.
+
+Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
+:::
+
+| Parte | De qué trata |
+|---|---|
+| **I · Qué es un contenedor** | Instalar Docker, el primero y qué pasa por dentro |
+| **II · Imágenes** | La receta, las capas, los nombres y el tamaño |
+| **III · Datos, redes y ajustes** | Lo que se pierde, los puertos y las contraseñas |
+| **IV · Varios a la vez** | Docker Compose, y buscar fallos |
+| **V · Kubernetes** | Que siga en marcha aunque algo se caiga |
+| **VI · Proyectos** | La academia del libro de SQL, en marcha |
+
+:::{note} Licencia
+Texto, diagramas y diseño: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+:::
