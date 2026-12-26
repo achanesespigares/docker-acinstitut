@@ -1,0 +1,23 @@
+{
+ "docker": "29.10.2",
+ "sin": {
+  "orden": "docker ps",
+  "sale": "bash: docker: command not found"
+ },
+ "permiso": {
+  "orden": "docker ps",
+  "sale": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock"
+ },
+ "nombre": {
+  "orden": "docker run pyton",
+  "sale": "Unable to find image 'pyton:latest' locally\ndocker: Error response from daemon: pull access denied for pyton, repository does not exist or may require 'docker login'\n\nRun 'docker run --help' for more information"
+ },
+ "bien": {
+  "orden": "docker ps",
+  "sale": "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
+ },
+ "apagado": {
+  "orden": "docker ps",
+  "sale": "failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory"
+ }
+}

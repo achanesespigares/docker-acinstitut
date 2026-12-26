@@ -22,6 +22,12 @@ project:
   toc:
     - file: index.md
     - file: capitulos/00-como-leer.md
+    - title: Parte I · Qué es un contenedor
+      children:
+        - file: capitulos/01-funciona.md
+        - file: capitulos/02-instalar.md
+        - file: capitulos/03-primero.md
+        - file: capitulos/04-dentro.md
     - title: Parte II · Imágenes
       children:
         - file: capitulos/06-capas.md

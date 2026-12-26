@@ -1,0 +1,127 @@
+{
+ "docker": "29.10.2",
+ "ordenadores": {
+  "tuyo": {
+   "nombre": "El tuyo",
+   "tiene": [
+    "Python 3.14",
+    "con pandas",
+    "hora de Madrid"
+   ],
+   "imagen": "mv-pandas"
+  },
+  "nora": {
+   "nombre": "El de Nora",
+   "tiene": [
+    "Python 3.14",
+    "sin pandas",
+    "hora de Madrid"
+   ],
+   "imagen": "python:3.14-slim"
+  },
+  "aula": {
+   "nombre": "El del aula",
+   "tiene": [
+    "Python 3.9",
+    "sin pandas",
+    "hora de Madrid"
+   ],
+   "imagen": "python:3.9-slim"
+  },
+  "servidor": {
+   "nombre": "Un servidor viejo",
+   "tiene": [
+    "Python 2.7",
+    "sin pandas",
+    "hora UTC"
+   ],
+   "imagen": "python:2.7-slim"
+  }
+ },
+ "programas": {
+  "media": {
+   "codigo": "notas = [7, 8]\nprint(sum(notas) / len(notas))",
+   "sale": {
+    "tuyo": {
+     "sale": "7.5",
+     "falla": false
+    },
+    "nora": {
+     "sale": "7.5",
+     "falla": false
+    },
+    "aula": {
+     "sale": "7.5",
+     "falla": false
+    },
+    "servidor": {
+     "sale": "7",
+     "falla": false
+    }
+   }
+  },
+  "tabla": {
+   "codigo": "import pandas as pd\n\nnotas = pd.Series({\"Ana\": 7, \"Leo\": 8, \"Iria\": 6})\nprint(notas.sort_values())",
+   "sale": {
+    "tuyo": {
+     "sale": "Iria    6\nAna     7\nLeo     8\ndtype: int64",
+     "falla": false
+    },
+    "nora": {
+     "sale": "Traceback (most recent call last):\n  File \"/clase/tabla.py\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'",
+     "falla": true
+    },
+    "aula": {
+     "sale": "Traceback (most recent call last):\n  File \"/clase/tabla.py\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'",
+     "falla": true
+    },
+    "servidor": {
+     "sale": "Traceback (most recent call last):\n  File \"tabla.py\", line 1, in <module>\n    import pandas as pd\nImportError: No module named pandas",
+     "falla": true
+    }
+   }
+  },
+  "dia": {
+   "codigo": "dia = 6\nmatch dia:\n    case 6 | 7: print(\"No hay clase\")\n    case _: print(\"Hay clase\")",
+   "sale": {
+    "tuyo": {
+     "sale": "No hay clase",
+     "falla": false
+    },
+    "nora": {
+     "sale": "No hay clase",
+     "falla": false
+    },
+    "aula": {
+     "sale": "  File \"/clase/dia.py\", line 2\n    match dia:\n          ^\nSyntaxError: invalid syntax",
+     "falla": true
+    },
+    "servidor": {
+     "sale": "  File \"dia.py\", line 2\n    match dia:\n            ^\nSyntaxError: invalid syntax",
+     "falla": true
+    }
+   }
+  },
+  "hora": {
+   "codigo": "from datetime import datetime\nprint(datetime.now().strftime(\"%H:%M\"))",
+   "sale": {
+    "tuyo": {
+     "sale": "17:01",
+     "falla": false
+    },
+    "nora": {
+     "sale": "17:01",
+     "falla": false
+    },
+    "aula": {
+     "sale": "17:01",
+     "falla": false
+    },
+    "servidor": {
+     "sale": "16:01",
+     "falla": false
+    }
+   }
+  }
+ }
+}

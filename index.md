@@ -10,7 +10,7 @@ Docker mete un programa en una caja con todo lo que necesita. Kubernetes la mant
 ```
 
 :::{note} El libro está empezando
-De momento tiene el capítulo piloto: [las capas](capitulos/06-capas.md). Serán 25 capítulos en seis partes. Todo se ejecuta con **Docker 29.10**, y lo que cambia con los meses lleva su fecha.
+De momento tiene la parte I, que empieza en [«En mi ordenador funciona»](capitulos/01-funciona.md), y [las capas](capitulos/06-capas.md), de la parte II. Serán 27 capítulos en seis partes. Todo se ejecuta con **Docker 29.10**, y lo que cambia con los meses lleva su fecha.
 
 Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 :::

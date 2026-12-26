@@ -67,7 +67,7 @@ for c in ("widgets", "datos"): shutil.copytree(RAIZ / c, SAL / c, dirs_exist_ok=
 (SAL / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Docker y Kubernetes</title>
-<meta name="claude:search" content="Capítulo piloto de un libro de Docker y Kubernetes en español: las capas de una imagen, qué se rehace al cambiar una palabra, por qué borrar no adelgaza y qué se comparte. Con visualizadores hechos con construcciones de verdad, ejercicios y solucionario.">
+<meta name="claude:search" content="Parte I y capítulo 6 de un libro de Docker y Kubernetes en español: por qué un programa funciona en un ordenador y en otro no, qué instalar, el primer contenedor, qué hay por dentro y por fuera, y las capas de una imagen. Con visualizadores hechos con construcciones de verdad, ejercicios y solucionario.">
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Arimo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 :root{{color-scheme:light dark;--bg:light-dark(#fff,#161214);--ink:light-dark(#111,#f1ecee);--mut:light-dark(#555,#b9b0b4);--ac:light-dark(#7A1F36,#e79aad);--sua:light-dark(#F6F0EE,#2a2024);--lin:light-dark(#d4d4d4,#443a3e);--cod:light-dark(#f4f4f4,#211b1e)}}
@@ -94,7 +94,7 @@ li{{margin:.35em 0}}footer{{display:flex;justify-content:space-between;gap:20px;
 @media(max-width:860px){{main{{display:block}}header button{{display:block}}.pil{{display:none}}header{{padding:8px 14px;gap:10px}}header svg{{height:28px}}header strong{{margin-right:auto;font-size:16px;line-height:1.2}}nav{{display:none;position:static;max-height:none}}nav.on{{display:block}}nav a{{padding:11px 8px}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}}}
 </style></head><body>
-<header>{logo}<strong>Docker y Kubernetes</strong><span class="pil">Capítulo piloto</span><button>Capítulos</button></header>
+<header>{logo}<strong>Docker y Kubernetes</strong><span class="pil">Parte I y capítulo 6</span><button>Capítulos</button></header>
 <main><nav aria-label="Capítulos">{"".join(nav)}</nav><div>{"".join(arts)}</div></main>
 <script type="module">
 {" ".join(f'import {w} from "./widgets/{w}.mjs";' for w in WS)}

@@ -1,0 +1,74 @@
+{
+ "docker": "29.10.2",
+ "preguntas": {
+  "nombre": {
+   "orden": "hostname",
+   "fuera": "vm",
+   "dentro": "6d3bb62493a2"
+  },
+  "sistema": {
+   "orden": "grep PRETTY_NAME /etc/os-release",
+   "fuera": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+   "dentro": "PRETTY_NAME=\"Alpine Linux v3.25\""
+  },
+  "nucleo": {
+   "orden": "uname -r",
+   "fuera": "6.18.44-fc-v5705",
+   "dentro": "6.18.44-fc-v5705"
+  },
+  "programas": {
+   "orden": "ls -d /proc/[0-9]* | wc -l",
+   "fuera": "83",
+   "dentro": "3"
+  },
+  "archivos": {
+   "orden": "ls /home",
+   "fuera": "claude\nubuntu",
+   "dentro": ""
+  },
+  "procesadores": {
+   "orden": "nproc",
+   "fuera": "2",
+   "dentro": "2"
+  },
+  "memoria": {
+   "orden": "grep MemTotal /proc/meminfo",
+   "fuera": "MemTotal:       16473620 kB",
+   "dentro": "MemTotal:       16473620 kB"
+  }
+ },
+ "proceso": {
+  "dentro": "PID   USER     TIME  COMMAND\n    1 root      0:00 sleep 300\n    6 root      0:00 ps",
+  "fuera": "  PID USER     COMMAND\n15540 root     sleep 300",
+  "orden": "ps -C sleep -o pid,user,args",
+  "pid": 15540,
+  "mata": "kill -9 15540",
+  "despues": "NAMES     STATUS\nsiesta    Exited (137) 1 second ago"
+ },
+ "espacios": {
+  "fuera": {
+   "pid": "pid:[4026531836]",
+   "mnt": "mnt:[4026531832]",
+   "net": "net:[4026531833]",
+   "uts": "uts:[4026531838]",
+   "user": "user:[4026531837]"
+  },
+  "dentro": {
+   "pid": "pid:[4026532266]",
+   "mnt": "mnt:[4026532263]",
+   "net": "net:[4026532267]",
+   "uts": "uts:[4026532264]",
+   "user": "user:[4026531837]"
+  }
+ },
+ "arranque": {
+  "veces": 11,
+  "mediana": 0.24,
+  "peor": 0.25
+ },
+ "quien": "root",
+ "parar": {
+  "seg": 10.1,
+  "estado": "Exited (137) Less than a second ago"
+ }
+}

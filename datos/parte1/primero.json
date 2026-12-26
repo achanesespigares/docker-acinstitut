@@ -1,0 +1,241 @@
+{
+ "docker": "29.10.2",
+ "pasos": [
+  {
+   "orden": "",
+   "sale": "",
+   "seg": 0,
+   "imagenes": [],
+   "contenedores": []
+  },
+  {
+   "orden": "docker run hello-world",
+   "sale": "Unable to find image 'hello-world:latest' locally\nlatest: Pulling from library/hello-world\nDigest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1\nStatus: Downloaded newer image for hello-world:latest\n\nHello from Docker!\n…",
+   "seg": 3.0,
+   "mal": false,
+   "imagenes": [
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker ps",
+   "sale": "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES",
+   "seg": 0.0,
+   "mal": false,
+   "imagenes": [
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker ps -a",
+   "sale": "CONTAINER ID   IMAGE         COMMAND    CREATED        STATUS                              PORTS     NAMES\nb1d0f6b652ca   hello-world   \"/hello\"   1 second ago   Exited (0) Less than a second ago             laughing_rhodes",
+   "seg": 0.0,
+   "mal": false,
+   "imagenes": [
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker run hello-world",
+   "sale": "Hello from Docker!\n…",
+   "seg": 0.2,
+   "mal": false,
+   "imagenes": [
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "objective_hertz",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker run -d --name siesta alpine sleep 300",
+   "sale": "Unable to find image 'alpine:latest' locally\nlatest: Pulling from library/alpine\nDigest: sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e\nStatus: Downloaded newer image for alpine:latest\nbdcba6b768b083658d2aa951f1eb938e4d2750b6dbef3d01a2cf83a87f32c521",
+   "seg": 1.6,
+   "mal": false,
+   "imagenes": [
+    "alpine",
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "objective_hertz",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "siesta",
+     "imagen": "alpine",
+     "marcha": true,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker ps",
+   "sale": "CONTAINER ID   IMAGE     COMMAND       CREATED        STATUS                  PORTS     NAMES\nbdcba6b768b0   alpine    \"sleep 300\"   1 second ago   Up Less than a second             siesta",
+   "seg": 0.0,
+   "mal": false,
+   "imagenes": [
+    "alpine",
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "objective_hertz",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "siesta",
+     "imagen": "alpine",
+     "marcha": true,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker stop siesta",
+   "sale": "siesta",
+   "seg": 10.1,
+   "mal": false,
+   "imagenes": [
+    "alpine",
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "objective_hertz",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "siesta",
+     "imagen": "alpine",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker start siesta",
+   "sale": "siesta",
+   "seg": 0.1,
+   "mal": false,
+   "imagenes": [
+    "alpine",
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "objective_hertz",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "siesta",
+     "imagen": "alpine",
+     "marcha": true,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker rm -f siesta",
+   "sale": "siesta",
+   "seg": 0.1,
+   "mal": false,
+   "imagenes": [
+    "alpine",
+    "hello-world"
+   ],
+   "contenedores": [
+    {
+     "nombre": "laughing_rhodes",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    },
+    {
+     "nombre": "objective_hertz",
+     "imagen": "hello-world",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker container prune -f",
+   "sale": "Deleted Containers:\nb7a7dd3102451e40625368fdf23ec085860042138c8aede100b12dd3e56eaceb\nb1d0f6b652caa17217d0bad31bd811c83e6e80364414e854cdee150337d49e9e\n\nTotal reclaimed space: 8.192kB",
+   "seg": 0.0,
+   "mal": false,
+   "imagenes": [
+    "alpine",
+    "hello-world"
+   ],
+   "contenedores": []
+  }
+ ]
+}

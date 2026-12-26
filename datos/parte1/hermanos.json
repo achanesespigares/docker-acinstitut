@@ -1,0 +1,93 @@
+{
+ "docker": "29.10.2",
+ "pasos": [
+  {
+   "orden": "",
+   "sale": "",
+   "seg": 0,
+   "imagenes": [
+    "alpine"
+   ],
+   "contenedores": []
+  },
+  {
+   "orden": "docker run --name uno alpine sh -c \"echo hola > nota.txt; cat nota.txt\"",
+   "sale": "hola",
+   "seg": 0.2,
+   "mal": false,
+   "imagenes": [
+    "alpine"
+   ],
+   "contenedores": [
+    {
+     "nombre": "uno",
+     "imagen": "alpine",
+     "marcha": false,
+     "archivos": [
+      "nota.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "orden": "docker run --name dos alpine cat nota.txt",
+   "sale": "cat: can't open 'nota.txt': No such file or directory",
+   "seg": 0.2,
+   "mal": true,
+   "imagenes": [
+    "alpine"
+   ],
+   "contenedores": [
+    {
+     "nombre": "uno",
+     "imagen": "alpine",
+     "marcha": false,
+     "archivos": [
+      "nota.txt"
+     ]
+    },
+    {
+     "nombre": "dos",
+     "imagen": "alpine",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker diff uno",
+   "sale": "A /nota.txt",
+   "seg": 0.0,
+   "mal": false,
+   "imagenes": [
+    "alpine"
+   ],
+   "contenedores": [
+    {
+     "nombre": "uno",
+     "imagen": "alpine",
+     "marcha": false,
+     "archivos": [
+      "nota.txt"
+     ]
+    },
+    {
+     "nombre": "dos",
+     "imagen": "alpine",
+     "marcha": false,
+     "archivos": []
+    }
+   ]
+  },
+  {
+   "orden": "docker rm uno dos",
+   "sale": "uno\ndos",
+   "seg": 0.0,
+   "mal": false,
+   "imagenes": [
+    "alpine"
+   ],
+   "contenedores": []
+  }
+ ]
+}
