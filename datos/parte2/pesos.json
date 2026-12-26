@@ -1,0 +1,118 @@
+{
+ "docker": "29.10.2",
+ "imagenes": {
+  "llena": {
+   "receta": [
+    "FROM python:3.14",
+    "RUN pip install pandas==3.1.2"
+   ],
+   "base": 1203183616,
+   "anade": 200052736,
+   "funciona": "7.5"
+  },
+  "slim": {
+   "receta": [
+    "FROM python:3.14-slim",
+    "RUN pip install pandas==3.1.2"
+   ],
+   "base": 135712768,
+   "anade": 200052736,
+   "funciona": "7.5"
+  },
+  "slim-sin": {
+   "receta": [
+    "FROM python:3.14-slim",
+    "RUN pip install --no-cache-dir pandas==3.1.2"
+   ],
+   "base": 135712768,
+   "anade": 170692608,
+   "funciona": "7.5"
+  },
+  "alpina": {
+   "receta": [
+    "FROM python:3.14-alpine",
+    "RUN pip install pandas==3.1.2"
+   ],
+   "base": 55758848,
+   "anade": 211542016,
+   "funciona": "7.5"
+  },
+  "una": {
+   "receta": [
+    "FROM gcc:16",
+    "WORKDIR /taller",
+    "COPY media.c .",
+    "RUN gcc -O2 -static media.c -o media",
+    "CMD [\"./media\"]"
+   ],
+   "total": 1645166592,
+   "capas": [
+    [
+     "WORKDIR /taller",
+     8192
+    ],
+    [
+     "COPY media.c .",
+     12288
+    ],
+    [
+     "RUN /bin/sh -c gcc -O2 -static media.c -o media",
+     946176
+    ]
+   ],
+   "sale": "7.5"
+  },
+  "dos": {
+   "receta": [
+    "FROM gcc:16 AS taller",
+    "WORKDIR /taller",
+    "COPY media.c .",
+    "RUN gcc -O2 -static media.c -o media",
+    "",
+    "FROM scratch",
+    "COPY --from=taller /taller/media /media",
+    "CMD [\"/media\"]"
+   ],
+   "total": 942080,
+   "capas": [
+    [
+     "COPY /taller/media /media",
+     942080
+    ]
+   ],
+   "sale": "7.5"
+  }
+ },
+ "bases": {
+  "python:3.14": 1203183616,
+  "python:3.14-slim": 135712768,
+  "python:3.14-alpine": 55758848
+ },
+ "dentro": [
+  [
+   "pandas",
+   86208512
+  ],
+  [
+   "numpy",
+   44744704
+  ],
+  [
+   "numpy.libs",
+   23855104
+  ],
+  [
+   "pip",
+   13193216
+  ],
+  [
+   "tzdata",
+   2908160
+  ],
+  [
+   "dateutil",
+   794624
+  ]
+ ],
+ "sin_terminal": "docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"sh\": executable file not found in $PATH\n\nRun 'docker run --help' for more information"
+}

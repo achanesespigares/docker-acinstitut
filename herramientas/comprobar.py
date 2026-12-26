@@ -19,13 +19,13 @@ for f in indice:
         try: C = json.loads(cfg)
         except ValueError as e: dice(f"la configuración de {w} no se entiende ({e})"); continue
         for v in C.get("variantes") or [C]:
-            a = v.get("archivo") or C.get("archivo")
+            a = v.get("archivo") or C.get("archivo") or {"receta": "datos/parte2/receta.json", "pegatinas": "datos/parte2/pegatinas.json"}.get(pathlib.Path(w).stem)
             if not a: continue
             n["datos"] += 1
             if not (RAIZ / a).exists(): dice(f"faltan los datos {a}"); continue
             D = json.loads((RAIZ / a).read_text("utf-8")); pasos = D.get("pasos"); notas = v.get("notas") or C.get("notas")
             if "ejecuciones" in D: pasos = [0, *D["ejecuciones"][v.get("ejecucion", 0)]["pasos"]]
-            if re.search(r"(grafo|viaje|zonas|accion|vida)\.mjs$", w) and pasos and notas and len(pasos) != len(notas): dice(f"{a} tiene {len(pasos)} pasos y {len(notas)} notas")
+            if re.search(r"(grafo|viaje|zonas|accion|vida|receta|pegatinas)\.mjs$", w) and pasos and notas and len(pasos) != len(notas): dice(f"{a} tiene {len(pasos)} pasos y {len(notas)} notas")
     for a in re.findall(r"^```\{literalinclude\} (\S+)", t, re.M):
         if not (p.parent / a).exists(): dice(f"falta {a}")
     prosa = re.sub(r"`[^`\n]*`", "", re.sub(r"^```.*?^```", "", t, flags=re.S | re.M))  # lo que está escrito como código no es un enlace
@@ -71,6 +71,26 @@ vale("capítulo 4: cuántos programas", f"Fuera hay {G['preguntas']['programas']
 vale("capítulo 4: el programa visto dentro y fuera", all(l in C4 for t in ("dentro", "fuera", "despues") for l in G["proceso"][t].splitlines()) and C4.count(str(G["proceso"]["pid"])) >= 4)
 num = lambda t: re.search(r"\d+", t)[0]; vale("capítulo 4: los espacios de nombres", all(f"`{k}` | {num(G['espacios']['fuera'][k])} | {num(G['espacios']['dentro'][k])} |" in C4 for k in ("pid", "mnt", "net", "uts", "user")))
 vale("capítulo 4: dos sistemas, un núcleo", len({x[0] for x in X["sistemas"].values()}) == 1 and "Alpine Linux v3.25" in X["sistemas"]["alpine"][1])
+# Los capítulos 5, 7 y 8
+Y = {f: json.loads((RAIZ / "datos/parte2" / f"{f}.json").read_text("utf-8")) for f in ("receta", "pegatinas", "nombres", "pesos", "ejercicios", "procesador")}; H, J, W, N, I = Y["receta"], Y["ejercicios"], Y["pesos"], Y["nombres"], Y["pesos"]["imagenes"]
+C5, C7, C8 = ((RAIZ / "capitulos" / f).read_text("utf-8") for f in ("05-receta.md", "07-nombres.md", "08-pequenas.md")); coma = lambda x: str(x).replace(".", ","); conf = lambda t, w: [json.loads(c) for c in re.findall(r"^```\{anywidget\} \.\./widgets/" + w + r"\.mjs\n(.*?)\n```", t, re.S | re.M)]
+vale("capítulo 5: dos fallan y dos funcionan", [x["falla"] for x in H["pasos"]] == [True, True, False, False] and H["pasos"][3]["carpeta"] == "/app" and H["pasos"][3]["receta"] == (RAIZ / "programas/05/recetas/4.Dockerfile").read_text().splitlines())
+vale("capítulo 5: RUN una vez, CMD cada vez", H["cuando"] == dict(construir=["esto es RUN"], arrancar=["esto es CMD"] * 2) and C5.count("| `esto es CMD` |") == 2)
+vale("capítulo 5: los dos COPY que fallan", all(f"| `{x['linea']}` | `{x['sale'][x['sale'].rindex(': ' + chr(34)) + 2:]}` |" in C5 for x in H["errores"].values()))
+vale("capítulo 5: lo que se escribe detrás", all(f"--rm academia {o}\n{s}\n" in C5 for o, s in H["otra"].items()))
+L5 = H["parar"]; vale("capítulo 5: con corchetes y sin ellos", all(f"| `{L5['lista'][k]}` | `{L5['texto'][k]}` |" in C5 for k in ("numero1", "estado")) and f"| {coma(L5['lista']['seg'])} s | {coma(L5['texto']['seg'])} s |" in C5 and f"`{L5['lista']['dice'][-1]}` | Nada" in C5 and L5["texto"]["dice"] == ["En marcha."])
+vale("capítulo 5: ENTRYPOINT", H["entrada"] == {"": "las medias", "--version": "Python 3.14.11"}); vale("capítulo 5: los mensajes de los ejercicios", all(J[k].removeprefix("ERROR: failed to build: failed to solve: ").removeprefix("ERROR: ") in C5 for k in ("orden", "sin_copiar", "sin_receta")))
+vale("capítulo 5: las soluciones", J["node"][0] == 0 and J["medias_en_run"]["construir"] and J["medias_en_run"]["ejecutar"] == ["", 0] and J["dos_cmd"] == "dos" and J["cd"] == ["/app", "/"])
+V7 = [p["sale"].splitlines()[-1] for p in Y["pegatinas"]["pasos"] if p["orden"].startswith("docker run")]; vale("capítulo 7: lo que le sale a Nora", V7 == ["7", "7", "7.5"] and [q["bien"] for q in conf(C7, "pegatinas")[0]["preguntas"].values()] == [["a"], ["a"], ["b"]] and all(p["quien"] == "nora" and p["orden"].startswith("docker run") for i, p in enumerate(Y["pegatinas"]["pasos"]) if str(i) in conf(C7, "pegatinas")[0]["preguntas"]))
+F = N["python"]; vale("capítulo 7: a qué apuntan los nombres", F["latest"] == F["3"] != F["3.14"] == F["3.14.11"] and all(f"`FROM python:{k}` | {v} |" in C7 for k, v in N["versiones"].items()) and F["3.14"][:19] + "…" in C7 and f"python:3.14-slim@{F['3.14-slim']}" in C7)
+vale("capítulo 7: ocho procesadores", len(N["procesadores"]) == 8 and "Son ocho" in C7 and f"{N['otro']['orden']}\n{N['otro']['sale']}" in C7 and f"uname -m\n{N['mio']}" in C7 and J["entero"] == "sí")
+Q = Y["procesador"]; vale("capítulo 7: la imagen hecha en un Mac", "no matching manifest for linux/amd64" in Q["registro"] and "exec format error" in Q["archivo"] and Q["los_dos"] == N["mio"] and C7.count("no matching manifest for linux/amd64") == 2)
+pesa = lambda n: (lambda b: mb(b) if b >= 1e6 else f"{round(b / 1000)} kB")(I[n].get("total") or I[n]["base"] + I[n]["anade"])
+vale("capítulo 8: la apuesta buena está entre las opciones", all(pesa(c["id"]) in c["apuesta"] for w in conf(C8, "pesos") for c in w["casos"] if "apuesta" in c)); vale("capítulo 8: los pesos que cita", (pesa("una"), pesa("dos"), pesa("llena"), pesa("slim-sin")) == ("1645 MB", "942 kB", "1403 MB", "306 MB") and mb(I["slim-sin"]["anade"]) == "171 MB" and I["una"]["sale"] == I["dos"]["sale"] == "7.5")
+vale("capítulo 8: casi 70 MB y casi 30", 68 <= (I["slim"]["base"] + I["slim"]["anade"] - I["alpina"]["base"] - I["alpina"]["anade"]) / 1e6 < 70 and 29 <= (I["slim"]["anade"] - I["slim-sin"]["anade"]) / 1e6 < 30 and 1650 < I["una"]["total"] / I["dos"]["total"] < 1800)
+vale("capítulo 8: lo de dentro", all(f"| `{k}`" in C8 and re.search(rf"\| `{re.escape(k)}`[^|]*\| {mb(b)} \|", C8) for k, b in W["dentro"] if k in ("pandas", "numpy", "numpy.libs", "tzdata")) and 'exec: "sh": executable file not found' in W["sin_terminal"])
+vale("capítulo 8: sin pandas da lo mismo y casi no añade", J["sin_pandas"]["sale"] == "2A 7.25\n2B 7.0" and J["sin_pandas"]["anade"] < 1e6 and set(J["python"].values()) == {"Python 3.14.11"} and J["trae"]["slim"] == [] and len(J["trae"]["llena"]) == 3)
+vale("capítulo 8: Go y la limpieza que no limpia", f"pesa {coma(round(J['go'][0] / 1e6, 1))} MB" in C8 and J["purga"][0] == I["slim"]["anade"] and J["taller"][0] == 0)
 if (RAIZ / "CITATION.cff").exists():      # se añaden al publicar la primera versión
     dicen = {"CITATION.cff": re.findall(r"^\s*version: (\S+)", (RAIZ / "CITATION.cff").read_text("utf-8"), re.M), **{a: [json.loads((RAIZ / a).read_text("utf-8"))["version"]] for a in (".zenodo.json", "package.json")}}
     if len({v for vs in dicen.values() for v in vs}) != 1: mal.append(f"la versión no es la misma en todos los sitios: {dicen}")

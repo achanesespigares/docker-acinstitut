@@ -1,0 +1,6 @@
+{
+ "docker": "29.10.2",
+ "registro": "docker: Error response from daemon: no matching manifest for linux/amd64/v4 in the manifest list entries: no match for platform in manifest: not found",
+ "archivo": "exec /bin/uname: exec format error",
+ "los_dos": "x86_64"
+}

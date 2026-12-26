@@ -1,0 +1,332 @@
+{
+ "docker": "29.10.2",
+ "pasos": [
+  {
+   "quien": "",
+   "orden": "",
+   "sale": "",
+   "tuyo": [],
+   "registro": [],
+   "nora": []
+  },
+  {
+   "quien": "tuyo",
+   "orden": "docker build -t localhost:5000/academia .",
+   "sale": "",
+   "tuyo": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [],
+   "nora": []
+  },
+  {
+   "quien": "tuyo",
+   "orden": "docker push localhost:5000/academia",
+   "sale": "Using default tag: latest\nlatest: digest: sha256:60916c52caffe58d9fe8c476c93b5004bc09291003a2d7addddbf10e493da3b3 size: 856",
+   "tuyo": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": []
+  },
+  {
+   "quien": "nora",
+   "orden": "docker run --rm localhost:5000/academia",
+   "sale": "Unable to find image 'localhost:5000/academia:latest' locally\nlatest: Pulling from academia\nDigest: sha256:60916c52caffe58d9fe8c476c93b5004bc09291003a2d7addddbf10e493da3b3\nStatus: Downloaded newer image for localhost:5000/academia:latest\n7",
+   "tuyo": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "quien": "tuyo",
+   "orden": "docker build -t localhost:5000/academia .",
+   "sale": "",
+   "tuyo": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "quien": "tuyo",
+   "orden": "docker push localhost:5000/academia",
+   "sale": "Using default tag: latest\nlatest: digest: sha256:cc4342b6c812dd651a77f88c1d73129a774c56ea68012f72ae788bfa4b40f1a9 size: 856",
+   "tuyo": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "quien": "nora",
+   "orden": "docker run --rm localhost:5000/academia",
+   "sale": "7",
+   "tuyo": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "quien": "nora",
+   "orden": "docker pull localhost:5000/academia",
+   "sale": "Using default tag: latest\nlatest: Pulling from academia\nDigest: sha256:cc4342b6c812dd651a77f88c1d73129a774c56ea68012f72ae788bfa4b40f1a9\nStatus: Downloaded newer image for localhost:5000/academia:latest\nlocalhost:5000/academia:latest",
+   "tuyo": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": []
+    },
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "quien": "nora",
+   "orden": "docker run --rm localhost:5000/academia",
+   "sale": "7.5",
+   "tuyo": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": []
+    },
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "quien": "tuyo",
+   "orden": "docker tag localhost:5000/academia localhost:5000/academia:1.1",
+   "sale": "",
+   "tuyo": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "1.1",
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": []
+    },
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "quien": "tuyo",
+   "orden": "docker push localhost:5000/academia:1.1",
+   "sale": "1.1: digest: sha256:cc4342b6c812dd651a77f88c1d73129a774c56ea68012f72ae788bfa4b40f1a9 size: 856",
+   "tuyo": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "1.1",
+      "latest"
+     ]
+    }
+   ],
+   "registro": [
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "1.1",
+      "latest"
+     ]
+    }
+   ],
+   "nora": [
+    {
+     "letra": "A",
+     "huella": "60916c52caff",
+     "pegatinas": []
+    },
+    {
+     "letra": "B",
+     "huella": "cc4342b6c812",
+     "pegatinas": [
+      "latest"
+     ]
+    }
+   ]
+  }
+ ]
+}

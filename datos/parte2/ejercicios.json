@@ -1,0 +1,56 @@
+{
+ "docker": "29.10.2",
+ "node": [
+  0,
+  "Hola"
+ ],
+ "orden": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'",
+ "go": [
+  2404352,
+  "Hola"
+ ],
+ "purga": [
+  200052736,
+  69632
+ ],
+ "medias_en_run": {
+  "construir": [
+   "Notas de la academia",
+   "2A    7.25",
+   "2B    7.00"
+  ],
+  "ejecutar": [
+   "",
+   0
+  ]
+ },
+ "dos_cmd": "dos",
+ "cd": [
+  "/app",
+  "/"
+ ],
+ "sin_copiar": "python: can't open file '/app/notas.py': [Errno 2] No such file or directory",
+ "sin_receta": "ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory",
+ "sin_pandas": {
+  "sale": "2A 7.25\n2B 7.0",
+  "anade": 36864
+ },
+ "taller": [
+  0,
+  "media\nmedia.c"
+ ],
+ "python": {
+  "3.14": "Python 3.14.11",
+  "3.14-slim": "Python 3.14.11",
+  "3.14-alpine": "Python 3.14.11"
+ },
+ "entero": "sí",
+ "trae": {
+  "llena": [
+   "/usr/bin/git",
+   "/usr/bin/gcc",
+   "/usr/bin/curl"
+  ],
+  "slim": []
+ }
+}
