@@ -1,0 +1,1471 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "cuando": 3,
+ "casos": {
+  "sin/2": {
+   "trozos": [
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 9,
+     "mal": 1
+    },
+    {
+     "1": 5,
+     "mal": 5
+    },
+    {
+     "1": 1,
+     "mal": 9
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "2": 5,
+     "mal": 5
+    },
+    {
+     "2": 3,
+     "mal": 7
+    },
+    {
+     "2": 5,
+     "mal": 5
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    }
+   ],
+   "malas": {
+    "cuantas": 52,
+    "de": 600,
+    "primera": 3.95,
+    "ultima": 7.35,
+    "por": {
+     "corta": 42,
+     "tarda": 10
+    }
+   },
+   "dice": "deployment \"web\" successfully rolled out",
+   "codigo": 0,
+   "pods": [
+    {
+     "nombre": "web-98657cb88-4d6nq",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.5",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 2
+    },
+    {
+     "nombre": "web-98657cb88-7twcp",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.4",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 2
+    },
+    {
+     "nombre": "web-98657cb88-rdf22",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.12",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 2
+    }
+   ]
+  },
+  "sin/3": {
+   "trozos": [
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 7,
+     "mal": 3
+    },
+    {
+     "1": 5,
+     "mal": 5
+    },
+    {
+     "1": 2,
+     "mal": 8
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    }
+   ],
+   "malas": {
+    "cuantas": 516,
+    "de": 600,
+    "primera": 3.75,
+    "ultima": 29.95,
+    "por": {
+     "corta": 130,
+     "tarda": 386
+    }
+   },
+   "dice": "error: timed out waiting for the condition",
+   "codigo": 1,
+   "pods": [
+    {
+     "nombre": "web-8559586679-rz5gq",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.9",
+     "listo": false,
+     "veces": 2,
+     "yendose": false,
+     "estado": "Running",
+     "version": 3
+    },
+    {
+     "nombre": "web-8559586679-s48h4",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.14",
+     "listo": false,
+     "veces": 2,
+     "yendose": false,
+     "estado": "Running",
+     "version": 3
+    },
+    {
+     "nombre": "web-8559586679-xdvwg",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.8",
+     "listo": false,
+     "veces": 2,
+     "yendose": false,
+     "estado": "Running",
+     "version": 3
+    }
+   ],
+   "vuelve": "deployment.apps/web rolled back\nWarning: resource deployments/web was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.",
+   "tarda": 3.0,
+   "tras": {
+    "cuantas": 90,
+    "de": 100,
+    "primera": 0.0,
+    "ultima": 4.75,
+    "por": {
+     "tarda": 17,
+     "corta": 73
+    }
+   }
+  },
+  "sin/4": {
+   "trozos": [
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 6,
+     "mal": 4
+    },
+    {
+     "1": 5,
+     "mal": 5
+    },
+    {
+     "1": 3,
+     "mal": 7
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    },
+    {
+     "mal": 10
+    }
+   ],
+   "malas": {
+    "cuantas": 516,
+    "de": 600,
+    "primera": 3.75,
+    "ultima": 29.95,
+    "por": {
+     "corta": 508,
+     "tarda": 8
+    }
+   },
+   "dice": "deployment \"web\" successfully rolled out",
+   "codigo": 0,
+   "pods": [
+    {
+     "nombre": "web-6b8c76ddfd-5xpb8",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.18",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 4
+    },
+    {
+     "nombre": "web-6b8c76ddfd-r8kmw",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.13",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 4
+    },
+    {
+     "nombre": "web-6b8c76ddfd-vnsgd",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.14",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 4
+    }
+   ],
+   "vuelve": "deployment.apps/web rolled back\nWarning: resource deployments/web was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.",
+   "tarda": 2.7,
+   "tras": {
+    "cuantas": 93,
+    "de": 95,
+    "primera": 0.0,
+    "ultima": 4.7,
+    "por": {
+     "corta": 84,
+     "tarda": 9
+    }
+   }
+  },
+  "con/2": {
+   "trozos": [
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 9,
+     "2": 1
+    },
+    {
+     "1": 8,
+     "2": 2
+    },
+    {
+     "2": 4,
+     "1": 6
+    },
+    {
+     "2": 4,
+     "1": 6
+    },
+    {
+     "1": 6,
+     "2": 4
+    },
+    {
+     "1": 7,
+     "2": 3
+    },
+    {
+     "2": 5,
+     "1": 5
+    },
+    {
+     "2": 3,
+     "1": 7
+    },
+    {
+     "1": 6,
+     "2": 4
+    },
+    {
+     "2": 6,
+     "1": 4
+    },
+    {
+     "2": 7,
+     "1": 3
+    },
+    {
+     "1": 5,
+     "2": 5
+    },
+    {
+     "1": 2,
+     "2": 8
+    },
+    {
+     "1": 5,
+     "2": 5
+    },
+    {
+     "1": 3,
+     "2": 7
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    },
+    {
+     "2": 10
+    }
+   ],
+   "malas": {
+    "cuantas": 0,
+    "de": 600,
+    "primera": null,
+    "ultima": null,
+    "por": {}
+   },
+   "dice": "deployment \"web\" successfully rolled out",
+   "codigo": 0,
+   "pods": [
+    {
+     "nombre": "web-5686c9764c-4bcnx",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.22",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 2
+    },
+    {
+     "nombre": "web-5686c9764c-bccrg",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.21",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 2
+    },
+    {
+     "nombre": "web-5686c9764c-l7j7w",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.19",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 2
+    }
+   ]
+  },
+  "con/3": {
+   "trozos": [
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    }
+   ],
+   "malas": {
+    "cuantas": 0,
+    "de": 600,
+    "primera": null,
+    "ultima": null,
+    "por": {}
+   },
+   "dice": "error: timed out waiting for the condition",
+   "codigo": 1,
+   "pods": [
+    {
+     "nombre": "web-5469c57f8d-qmqtl",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.24",
+     "listo": false,
+     "veces": 2,
+     "yendose": false,
+     "estado": "CrashLoopBackOff",
+     "version": 3
+    },
+    {
+     "nombre": "web-5c8f4cd974-556lj",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.20",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 1
+    },
+    {
+     "nombre": "web-5c8f4cd974-b8rf7",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.21",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 1
+    },
+    {
+     "nombre": "web-5c8f4cd974-lgmcl",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.23",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 1
+    }
+   ],
+   "vuelve": "deployment.apps/web rolled back\nWarning: resource deployments/web was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.",
+   "tarda": 1.0,
+   "tras": {
+    "cuantas": 0,
+    "de": 60,
+    "primera": null,
+    "ultima": null,
+    "por": {}
+   }
+  },
+  "con/4": {
+   "trozos": [
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    },
+    {
+     "1": 10
+    }
+   ],
+   "malas": {
+    "cuantas": 0,
+    "de": 600,
+    "primera": null,
+    "ultima": null,
+    "por": {}
+   },
+   "dice": "error: timed out waiting for the condition",
+   "codigo": 1,
+   "pods": [
+    {
+     "nombre": "web-567fdb57c-lz65s",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.26",
+     "listo": false,
+     "veces": 1,
+     "yendose": false,
+     "estado": "Running",
+     "version": 4
+    },
+    {
+     "nombre": "web-5c8f4cd974-8442t",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.23",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 1
+    },
+    {
+     "nombre": "web-5c8f4cd974-8rcjq",
+     "nodo": "academia-worker2",
+     "ip": "10.244.1.25",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 1
+    },
+    {
+     "nombre": "web-5c8f4cd974-khstb",
+     "nodo": "academia-worker",
+     "ip": "10.244.2.22",
+     "listo": true,
+     "veces": 0,
+     "yendose": false,
+     "estado": "Running",
+     "version": 1
+    }
+   ],
+   "vuelve": "deployment.apps/web rolled back\nWarning: resource deployments/web was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.",
+   "tarda": 5.7,
+   "tras": {
+    "cuantas": 0,
+    "de": 154,
+    "primera": null,
+    "ultima": null,
+    "por": {}
+   }
+  }
+ },
+ "historia": "deployment.apps/web\nREVISION  CHANGE-CAUSE\n1         <none>\n2         <none>",
+ "conjuntos": [
+  [
+   "web-5686c9764c",
+   "3",
+   "3",
+   "3"
+  ],
+  [
+   "web-5c8f4cd974",
+   "0",
+   "0",
+   "0"
+  ]
+ ]
+}

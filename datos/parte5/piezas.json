@@ -1,0 +1,67 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "casos": {
+  "ninguna/web": {
+   "orden": "curl http://localhost:8080",
+   "sale": "Versión 1, desde web-5c8f4cd974-9rpj9\n\n(20 peticiones: 20 contestadas)",
+   "puede": true
+  },
+  "ninguna/kubectl": {
+   "orden": "kubectl get pods",
+   "sale": "NAME                   READY   STATUS    RESTARTS   AGE\nweb-5c8f4cd974-9rpj9   1/1     Running   0          5s\nweb-5c8f4cd974-kfrhs   1/1     Running   0          5s\nweb-5c8f4cd974-xv2wz   1/1     Running   0          5s",
+   "puede": true
+  },
+  "ninguna/repone": {
+   "orden": "kubectl delete pod web-5c8f4cd974-9rpj9",
+   "sale": "pod \"web-5c8f4cd974-9rpj9\" deleted from default namespace\n\nA los 20 segundos:\nNAME                   READY   STATUS    RESTARTS   AGE\nweb-5c8f4cd974-ddwq6   1/1     Running   0          20s\nweb-5c8f4cd974-kfrhs   1/1     Running   0          25s\nweb-5c8f4cd974-xv2wz   1/1     Running   0          25s",
+   "puede": true
+  },
+  "api/web": {
+   "orden": "curl http://localhost:8080",
+   "sale": "Versión 1, desde web-5c8f4cd974-c9rgd\n\n(20 peticiones: 20 contestadas)",
+   "puede": true
+  },
+  "api/kubectl": {
+   "orden": "kubectl get pods",
+   "sale": "context deadline exceeded - error from a previous attempt: EOF",
+   "puede": false
+  },
+  "api/repone": {
+   "orden": "kubectl delete pod web-5c8f4cd974-c9rgd",
+   "sale": "Unable to connect to the server: EOF",
+   "puede": false
+  },
+  "planificador/web": {
+   "orden": "curl http://localhost:8080",
+   "sale": "Versión 1, desde web-5c8f4cd974-gvrrh\n\n(20 peticiones: 20 contestadas)",
+   "puede": true
+  },
+  "planificador/kubectl": {
+   "orden": "kubectl get pods",
+   "sale": "NAME                   READY   STATUS    RESTARTS   AGE\nweb-5c8f4cd974-c448t   1/1     Running   0          18s\nweb-5c8f4cd974-gvrrh   1/1     Running   0          18s\nweb-5c8f4cd974-jmg79   1/1     Running   0          18s",
+   "puede": true
+  },
+  "planificador/repone": {
+   "orden": "kubectl delete pod web-5c8f4cd974-c448t",
+   "sale": "pod \"web-5c8f4cd974-c448t\" deleted from default namespace\n\nA los 20 segundos:\nNAME                   READY   STATUS    RESTARTS   AGE\nweb-5c8f4cd974-554bf   0/1     Pending   0          20s\nweb-5c8f4cd974-gvrrh   1/1     Running   0          38s\nweb-5c8f4cd974-jmg79   1/1     Running   0          38s",
+   "puede": false
+  },
+  "controlador/web": {
+   "orden": "curl http://localhost:8080",
+   "sale": "Versión 1, desde web-5c8f4cd974-ptscx\n\n(20 peticiones: 20 contestadas)",
+   "puede": true
+  },
+  "controlador/kubectl": {
+   "orden": "kubectl get pods",
+   "sale": "NAME                   READY   STATUS    RESTARTS   AGE\nweb-5c8f4cd974-pqjdx   1/1     Running   0          9s\nweb-5c8f4cd974-ptscx   1/1     Running   0          9s\nweb-5c8f4cd974-qv6dw   1/1     Running   0          9s",
+   "puede": true
+  },
+  "controlador/repone": {
+   "orden": "kubectl delete pod web-5c8f4cd974-pqjdx",
+   "sale": "pod \"web-5c8f4cd974-pqjdx\" deleted from default namespace\n\nA los 20 segundos:\nNAME                   READY   STATUS    RESTARTS   AGE\nweb-5c8f4cd974-ptscx   1/1     Running   0          29s\nweb-5c8f4cd974-qv6dw   1/1     Running   0          29s",
+   "puede": false
+  }
+ }
+}

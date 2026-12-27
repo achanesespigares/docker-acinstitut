@@ -1,0 +1,29 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "crea": 22,
+ "pagina": 14,
+ "cajas": "academia-control-plane\tkindest/node:v1.37.0\tUp 55 seconds\nacademia-worker2\tkindest/node:v1.37.0\tUp 55 seconds\nacademia-worker\tkindest/node:v1.37.0\tUp 55 seconds",
+ "nodos": "NAME                     STATUS   ROLES           AGE   VERSION\nacademia-control-plane   Ready    control-plane   47s   v1.37.0\nacademia-worker          Ready    <none>          36s   v1.37.0\nacademia-worker2         Ready    <none>          36s   v1.37.0",
+ "programas": [
+  "coredns-559f6c778d-5kp7p                         academia-control-plane",
+  "coredns-559f6c778d-p67n4                         academia-control-plane",
+  "etcd-academia-control-plane                      academia-control-plane",
+  "kindnet-42wvk                                    academia-worker2",
+  "kindnet-j5f4m                                    academia-worker",
+  "kindnet-v9dr5                                    academia-control-plane",
+  "kube-apiserver-academia-control-plane            academia-control-plane",
+  "kube-controller-manager-academia-control-plane   academia-control-plane",
+  "kube-proxy-466jn                                 academia-control-plane",
+  "kube-proxy-4k22b                                 academia-worker",
+  "kube-proxy-q8mcs                                 academia-worker2",
+  "kube-scheduler-academia-control-plane            academia-control-plane"
+ ],
+ "memoria": {
+  "control-plane": 661,
+  "worker": 226,
+  "worker2": 142
+ },
+ "imagen": 1343
+}

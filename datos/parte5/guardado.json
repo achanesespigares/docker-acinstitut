@@ -1,0 +1,79 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "casos": {
+  "caja/cae": {
+   "orden": "kubectl exec notas-… -- sh -c 'kill 1'",
+   "pide": "kubectl exec notas-… -- cat /tmp/notas.txt",
+   "sale": "cat: can't open '/tmp/notas.txt': No such file or directory",
+   "contesta": false
+  },
+  "pod/cae": {
+   "orden": "kubectl exec notas-… -- sh -c 'kill 1'",
+   "pide": "kubectl exec notas-… -- cat /del-pod/notas.txt",
+   "sale": "Nora 10",
+   "contesta": true
+  },
+  "reclamado/cae": {
+   "orden": "kubectl exec notas-… -- sh -c 'kill 1'",
+   "pide": "kubectl exec notas-… -- cat /reclamado/notas.txt",
+   "sale": "Nora 10",
+   "contesta": true
+  },
+  "caja/borra": {
+   "orden": "kubectl delete pod notas-…",
+   "pide": "kubectl exec notas-… -- cat /tmp/notas.txt",
+   "sale": "cat: can't open '/tmp/notas.txt': No such file or directory",
+   "contesta": false
+  },
+  "pod/borra": {
+   "orden": "kubectl delete pod notas-…",
+   "pide": "kubectl exec notas-… -- cat /del-pod/notas.txt",
+   "sale": "cat: can't open '/del-pod/notas.txt': No such file or directory",
+   "contesta": false
+  },
+  "reclamado/borra": {
+   "orden": "kubectl delete pod notas-…",
+   "pide": "kubectl exec notas-… -- cat /reclamado/notas.txt",
+   "sale": "Nora 10",
+   "contesta": true
+  },
+  "caja/todo": {
+   "orden": "kubectl delete deployment notas\n$ kubectl apply -f notas.yaml",
+   "pide": "kubectl exec notas-… -- cat /tmp/notas.txt",
+   "sale": "cat: can't open '/tmp/notas.txt': No such file or directory",
+   "contesta": false
+  },
+  "pod/todo": {
+   "orden": "kubectl delete deployment notas\n$ kubectl apply -f notas.yaml",
+   "pide": "kubectl exec notas-… -- cat /del-pod/notas.txt",
+   "sale": "cat: can't open '/del-pod/notas.txt': No such file or directory",
+   "contesta": false
+  },
+  "reclamado/todo": {
+   "orden": "kubectl delete deployment notas\n$ kubectl apply -f notas.yaml",
+   "pide": "kubectl exec notas-… -- cat /reclamado/notas.txt",
+   "sale": "Nora 10",
+   "contesta": true
+  }
+ },
+ "ajuste": {
+  "archivo": "7",
+  "tarda": 66,
+  "variable": "5",
+  "variable_tras_reiniciar": "7"
+ },
+ "secreto": {
+  "yaml": "YXp1bC00Mi1pbnZlbnRhZGE=",
+  "descifrado": "azul-42-inventada",
+  "describe": [
+   "clave:  17 bytes"
+  ],
+  "etcd": true,
+  "dentro": "azul-42-inventada"
+ },
+ "reclamado": "NAME    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE\ndatos   Bound    pvc-59b805c1-bc01-46ca-93c1-d19ee0e0d2c9   100Mi      RWO            standard       <unset>                 87s",
+ "clase": "NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE\nstandard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  29m",
+ "sin_reclamar": "cat: can't open '/reclamado/notas.txt': No such file or directory"
+}

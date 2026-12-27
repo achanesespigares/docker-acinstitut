@@ -1,6 +1,6 @@
 # Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor
 
-Libro de la colección «Mirar y ver» (AC Institut), hecho con Jupyter Book 2 (motor MyST). Se leerá en <https://docker.antonychanes.com>. En marcha: de momento tiene las partes I a IV.
+Libro de la colección «Mirar y ver» (AC Institut), hecho con Jupyter Book 2 (motor MyST). Se lee en <https://docker.antonychanes.com>. En marcha: de momento tiene las partes I a V.
 
 ```
 capitulos/                un fichero por capítulo
@@ -21,25 +21,32 @@ widgets/traduce.mjs       de las órdenes sueltas a compose.yaml, línea a líne
 widgets/conjunto.mjs      qué piezas del proyecto cambian con cada orden de Compose
 widgets/arranque.mjs      quién está listo antes, en la misma línea de tiempo
 widgets/detective.mjs     seis averías, seis pistas y un diagnóstico
+widgets/caidas.mjs        el mismo accidente con docker run, con Compose y con Kubernetes
+widgets/copias.mjs        qué pods hay en cada máquina después de cada orden, con predicción
+widgets/reparto.mjs       quién contestó a cada una de 300 peticiones
+widgets/relevo.mjs        qué nota la gente mientras se cambia de versión
 programas/01/             los programas del capítulo 1
 programas/05/ a 08/       las recetas y los programas de la parte II
 programas/09/ a 12/       los de la parte III
 programas/13/ a 18/       los de la parte IV (en 13 a 16 falta clave.txt a propósito: se crea a mano)
+programas/19/ a 25/       los de la parte V: la página de prueba, el clúster de kind y los encargos de Kubernetes
 datos/parte1/             lo que contestó Docker en los capítulos 1 a 4
 datos/capas/              lo que hizo Docker al construir las del capítulo 6
 datos/parte2/             lo de los capítulos 5, 7 y 8, y lo que afirman sus ejercicios
 datos/parte3/             lo de los capítulos 9 a 12
 datos/parte4/             lo de los capítulos 13 a 18, y lo que afirman sus ejercicios
+datos/parte5/             lo de los capítulos 19 a 25, y lo que afirman sus ejercicios
 herramientas/graba.py     construye y graba (vacía antes la caché de construcción de Docker)
 herramientas/graba_parte1.py  ejecuta y graba lo de los capítulos 1 a 4
 herramientas/graba_parte2.py  lo de los capítulos 5, 7 y 8 (necesita un segundo motor de Docker: está explicado dentro)
 herramientas/graba_parte3.py  lo de los capítulos 9 a 12 (también con el segundo motor)
 herramientas/graba_parte4.py  lo de los capítulos 13 a 18 (necesita Compose y PyYAML)
+herramientas/graba_parte5.py  lo de los capítulos 19 a 25 (necesita kind, kubectl y el segundo motor)
 herramientas/comprobar.py lo que afirman los capítulos, contra lo grabado
 herramientas/vista.py     vista previa en una sola página, sin MyST
 ```
 
-Ningún resultado se escribe a mano. Al subir de versión de Docker: `python3 herramientas/graba_parte1.py`, `python3 herramientas/graba.py`, `python3 herramientas/graba_parte2.py`, `python3 herramientas/graba_parte3.py` y `python3 herramientas/graba_parte4.py`, y después `python3 herramientas/comprobar.py`.
+Ningún resultado se escribe a mano. Al subir de versión de Docker: `python3 herramientas/graba_parte1.py`, `python3 herramientas/graba.py`, `python3 herramientas/graba_parte2.py`, `python3 herramientas/graba_parte3.py`, `python3 herramientas/graba_parte4.py` y `python3 herramientas/graba_parte5.py`, y después `python3 herramientas/comprobar.py`.
 
 ## Licencia
 

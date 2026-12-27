@@ -1,0 +1,30 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: puerta
+spec:
+  gatewayClassName: cloud-provider-kind
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: academia
+spec:
+  parentRefs:
+    - name: puerta
+  hostnames: ["academia.test"]
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /notas
+      backendRefs:
+        - name: notas
+          port: 80
+    - backendRefs:
+        - name: web
+          port: 80

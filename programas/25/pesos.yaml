@@ -1,0 +1,16 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: academia
+spec:
+  parentRefs:
+    - name: puerta
+  hostnames: ["academia.test"]
+  rules:
+    - backendRefs:
+        - name: web
+          port: 80
+          weight: 90
+        - name: notas
+          port: 80
+          weight: 10

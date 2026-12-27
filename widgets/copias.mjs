@@ -1,0 +1,23 @@
+// copias.mjs · Orden a orden, qué pods hay, en qué máquina y cuáles son nuevos (libro de Docker y Kubernetes · AC Institut)
+// Los pods son los que dio «kubectl get pods» después de cada orden, cuando todo se quedó quieto. Los graba herramientas/graba_parte5.py.
+// Directiva: {"titulo":"…","etiqueta":"…","idea":"…","archivo":"datos/parte5/copias.json","notas":["…",…]}  (una nota por paso, contando el inicial)
+import { esc, lee, trae, carga, avanza } from "./base.mjs";
+const CSS = `
+.cp-t pre{ margin:0; padding:10px 12px; background:var(--fondo); border:0; border-radius:0; font:500 13px/1.55 var(--mono); color:var(--tinta); white-space:pre-wrap; overflow-wrap:anywhere; min-height:7.6em; } .cp-t pre b{ display:block; font-weight:600; color:var(--acento); } .cp-t .vacio{ font-family:var(--texto); color:var(--banda); } @container (max-width:560px){ .cp-t pre{ min-height:9.2em; } }
+.cp-m{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .cp-m > div{ border:2px solid var(--tinta); border-radius:8px; padding:10px; min-width:0; } .cp-m h6{ margin:0 0 8px; font:700 14px/1.3 var(--titulo); } .cp-c{ display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:8px; align-content:start; min-height:var(--alto); } @container (max-width:560px){ .cp-m{ gap:8px; } .cp-m > div{ padding:8px; } .cp-c{ min-height:var(--altom); } }
+.cp-p{ border:2px solid var(--verde); background:var(--verdef); border-radius:8px; padding:7px 9px; font:600 13px/1.35 var(--titulo); color:var(--verde); min-height:62px; } .cp-p b{ display:block; font:600 14px/1.35 var(--mono); color:var(--tinta); overflow-wrap:anywhere; } .cp-p.nuevo{ border-color:var(--acento); background:var(--rosa); color:var(--acento); } .cp-p.fuera{ border:2px dashed var(--fila); background:#fff; color:var(--banda); } .cp-p.fuera b{ color:var(--banda); text-decoration:line-through; }
+.cp-r{ display:flex; gap:6px 22px; flex-wrap:wrap; font:600 14px/1.4 var(--titulo); }
+`;
+const corto = n => n === "suelto" ? n : n.split("-").pop(), MAQ = { "academia-worker": "Máquina 1", "academia-worker2": "Máquina 2" };
+function monta(C, D, el) {
+  const P = D.pasos, ids = p => [...p.pods.map(x => x.nombre), ...p.sueltos], suelto = p => p.sueltos.map(n => ({ nombre: n, nodo: p.nodo || "academia-worker", veces: 0 })), todos = p => [...p.pods, ...suelto(p)];
+  const quiere = k => { let n = 0; for (let i = 1; i <= k; i++) { const o = P[i].orden; if (/apply/.test(o)) n = 3; const m = o.match(/--replicas=(\d+)/); if (m) n = +m[1]; if (/delete deployment/.test(o)) n = 0; } return n; };
+  const nuevos = k => ids(P[k]).filter(n => !ids(P[k - 1]).includes(n)).length, mx = n => Math.max(...P.map(p => todos(p).filter(x => x.nodo === n).length)), alto = Math.max(mx("academia-worker"), mx("academia-worker2"));
+  avanza(el, C, "copias·" + C.archivo, { n: P.length, css: CSS, palabra: "Orden", dentro: '<div class="mv-caja cp-t"><div class="mv-barra"><span>Terminal</span><span>Kubernetes ' + esc(D.kubernetes) + '</span></div><pre></pre></div><div class="cp-r"></div><div class="cp-m" style="--alto:' + Math.ceil(alto / 2) * 72 + "px;--altom:" + alto * 72 + 'px">' + Object.entries(MAQ).map(([n, t]) => "<div><h6>" + t + '</h6><div class="cp-c" data-n="' + n + '"></div></div>').join("") + "</div>",
+    pinta: (q, k, tapado) => { const p = P[k], v = tapado ? P[k - 1] : p, a = tapado || !k ? v : P[k - 1], h = !tapado && k;
+      q(".cp-t pre").innerHTML = !k ? '<span class="vacio">El clúster está vacío.</span>' : "<b>$ " + esc(p.orden) + "</b>" + (tapado ? "…" : esc(p.sale));
+      q(".cp-r").innerHTML = "<span>Pedidas: " + quiere(tapado ? k - 1 : k) + "</span><span>En marcha: " + v.pods.length + "</span>";
+      for (const n of Object.keys(MAQ)) { const A = todos(a).filter(x => x.nodo === n), V = todos(v).filter(x => x.nodo === n); q('[data-n="' + n + '"]').innerHTML = V.map(x => { const o = todos(a).find(y => y.nombre === x.nombre), nu = h && !o, re = h && o && x.veces > o.veces; return '<div class="cp-p' + (nu || re ? " nuevo" : "") + '"><b>' + esc(corto(x.nombre)) + "</b>" + (nu ? "Nuevo" : re ? "El mismo, reiniciado" : "En marcha") + "</div>"; }).join("") + (h ? A.filter(x => !V.some(y => y.nombre === x.nombre)).map(x => '<div class="cp-p fuera"><b>' + esc(corto(x.nombre)) + "</b>Ya no está</div>").join("") : ""); } },
+    opciones: () => ({ "0": "Ninguno nuevo", "1": "Uno nuevo", "2": "Dos nuevos", "3": "Tres nuevos" }), acierto: k => new Set([String(nuevos(k))]), pregunta: k => "Escribes `" + P[k].orden + "`. ¿Cuántos pods nuevos habrá?" });
+}
+export default { render({ model, el }) { const C = lee(model, ["archivo"]); carga(el, trae(C.archivo), D => { el.textContent = ""; monta(C, D, el); }); } };

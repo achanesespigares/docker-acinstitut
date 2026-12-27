@@ -1,0 +1,105 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "etiquetas_distintas": {
+  "sale": "The Deployment \"web\" is invalid: spec.template.metadata.labels: Invalid value: {\"app\":\"web\"}: `selector` does not match template `labels`",
+  "codigo": 1
+ },
+ "devuelto": {
+  "antes": 4,
+  "despues": 3,
+  "castigado": 0
+ },
+ "puerto_mal": {
+  "sale": "curl: (56) Recv failure: Connection reset by peer",
+  "contesta": false
+ },
+ "preparado": {
+  "al_minuto": [
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 5,
+    "listo": false,
+    "veces": 0
+   },
+   {
+    "version": 5,
+    "listo": true,
+    "veces": 0
+   }
+  ],
+  "despues": [
+   {
+    "version": 5,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 5,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 5,
+    "listo": true,
+    "veces": 0
+   }
+  ]
+ },
+ "las_dos": {
+  "al_minuto": [
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 5,
+    "listo": false,
+    "veces": 3
+   }
+  ],
+  "despues": [
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 1,
+    "listo": true,
+    "veces": 0
+   },
+   {
+    "version": 5,
+    "listo": false,
+    "veces": 5
+   }
+  ]
+ }
+}

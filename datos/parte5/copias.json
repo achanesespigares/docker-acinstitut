@@ -1,0 +1,201 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "pasos": [
+  {
+   "orden": "",
+   "sale": "",
+   "tarda": 0.0,
+   "pods": [],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl apply -f web.yaml",
+   "sale": "deployment.apps/web created",
+   "tarda": 1.1,
+   "pods": [
+    {
+     "nombre": "web-7f6bc6ffc7-475fg",
+     "nodo": "academia-worker",
+     "veces": 0,
+     "ip": "10.244.2.37"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-7wpnc",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.35"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-c6llt",
+     "nodo": "academia-worker",
+     "veces": 0,
+     "ip": "10.244.2.36"
+    }
+   ],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl delete pod web-7f6bc6ffc7-475fg",
+   "sale": "pod \"web-7f6bc6ffc7-475fg\" deleted from default namespace",
+   "tarda": 1.9,
+   "pods": [
+    {
+     "nombre": "web-7f6bc6ffc7-7wpnc",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.35"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-c6llt",
+     "nodo": "academia-worker",
+     "veces": 0,
+     "ip": "10.244.2.36"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-pdpj6",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.36"
+    }
+   ],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl exec web-7f6bc6ffc7-c6llt -- sh -c 'kill 1'",
+   "sale": "",
+   "tarda": 1.1,
+   "pods": [
+    {
+     "nombre": "web-7f6bc6ffc7-7wpnc",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.35"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-c6llt",
+     "nodo": "academia-worker",
+     "veces": 1,
+     "ip": "10.244.2.36"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-pdpj6",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.36"
+    }
+   ],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl scale deployment/web --replicas=5",
+   "sale": "deployment.apps/web scaled",
+   "tarda": 1.0,
+   "pods": [
+    {
+     "nombre": "web-7f6bc6ffc7-7wpnc",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.35"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-c6llt",
+     "nodo": "academia-worker",
+     "veces": 1,
+     "ip": "10.244.2.36"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-pdpj6",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.36"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-xbrvx",
+     "nodo": "academia-worker",
+     "veces": 0,
+     "ip": "10.244.2.39"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-zpzzm",
+     "nodo": "academia-worker",
+     "veces": 0,
+     "ip": "10.244.2.38"
+    }
+   ],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl scale deployment/web --replicas=2",
+   "sale": "deployment.apps/web scaled",
+   "tarda": 2.6,
+   "pods": [
+    {
+     "nombre": "web-7f6bc6ffc7-7wpnc",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.35"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-pdpj6",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.36"
+    }
+   ],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl delete pods -l app=web",
+   "sale": "pod \"web-7f6bc6ffc7-7wpnc\" deleted from default namespace\npod \"web-7f6bc6ffc7-pdpj6\" deleted from default namespace",
+   "tarda": 1.0,
+   "pods": [
+    {
+     "nombre": "web-7f6bc6ffc7-79php",
+     "nodo": "academia-worker2",
+     "veces": 0,
+     "ip": "10.244.1.37"
+    },
+    {
+     "nombre": "web-7f6bc6ffc7-krb6l",
+     "nodo": "academia-worker",
+     "veces": 0,
+     "ip": "10.244.2.40"
+    }
+   ],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl delete deployment web",
+   "sale": "deployment.apps \"web\" deleted from default namespace",
+   "tarda": 2.5,
+   "pods": [],
+   "sueltos": []
+  },
+  {
+   "orden": "kubectl run suelto --image=academia-web:1",
+   "sale": "pod/suelto created",
+   "tarda": 0,
+   "pods": [],
+   "sueltos": [
+    "suelto"
+   ],
+   "nodo": "academia-worker"
+  },
+  {
+   "orden": "kubectl delete pod suelto",
+   "sale": "pod \"suelto\" deleted from default namespace",
+   "tarda": 0,
+   "pods": [],
+   "sueltos": []
+  }
+ ],
+ "etiqueta": {
+  "quien": "web-7f6bc6ffc7-6vx9r",
+  "web": 3,
+  "castigado": [
+   "web-7f6bc6ffc7-6vx9r"
+  ]
+ }
+}

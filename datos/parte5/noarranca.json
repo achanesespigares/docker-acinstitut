@@ -1,0 +1,31 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "sin_imagen": {
+  "estados": [
+   "ContainerCreating",
+   "ErrImagePull",
+   "ImagePullBackOff"
+  ],
+  "veces": 0,
+  "registro": "Error from server (BadRequest): container \"academia-web\" in pod \"mal-b464d45d7-5pgfl\" is waiting to start: trying and failing to pull image",
+  "avisa": [
+   "Failed: spec.containers{academia-web}: Failed to pull image \"academia-web:9\": failed to pull and unpack image \"docker.io/library/academia-web:9\": failed to resolve reference \"docker.io/library/academia-web:9\": failed to do request: Head \"https://registry-1.docker.io/v2/library/academia-web/manifests/9\": proxyconnect tcp: dial tcp 127.0.0.1:35793: connect: connection refused",
+   "Failed: spec.containers{academia-web}: Error: ErrImagePull",
+   "Failed: spec.containers{academia-web}: Error: ImagePullBackOff"
+  ]
+ },
+ "roto": {
+  "estados": [
+   "ContainerCreating",
+   "Running",
+   "Error"
+  ],
+  "veces": 3,
+  "registro": "ModuleNotFoundError: No module named 'soket'",
+  "avisa": [
+   "BackOff: spec.containers{academia-web}: Back-off restarting failed container academia-web in pod mal-f48658949-zfnhn_default(69c8a7c4-2fdc-4caa-8a74-bdedd024913d)"
+  ]
+ }
+}

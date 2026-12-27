@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: datos
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notas
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: notas
+  template:
+    metadata:
+      labels:
+        app: notas
+    spec:
+      containers:
+        - name: notas
+          image: alpine
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "trap exit TERM; while true; do sleep 1; done"]
+          env:
+            - name: CORTE
+              valueFrom:
+                configMapKeyRef:
+                  name: ajustes
+                  key: CORTE
+          volumeMounts:
+            - name: datos
+              mountPath: /reclamado
+            - name: apuntes
+              mountPath: /del-pod
+            - name: ajustes
+              mountPath: /ajustes
+            - name: clave
+              mountPath: /clave
+              readOnly: true
+      volumes:
+        - name: datos
+          persistentVolumeClaim:
+            claimName: datos
+        - name: apuntes
+          emptyDir: {}
+        - name: ajustes
+          configMap:
+            name: ajustes
+        - name: clave
+          secret:
+            secretName: clave

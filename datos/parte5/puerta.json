@@ -1,0 +1,149 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "casos": {
+  "academia/raiz": {
+   "orden": "curl http://academia.test/",
+   "sale": "Versión 1, desde web-64bd88f796-c9z8g\n(200)",
+   "quien": "web"
+  },
+  "academia/notas": {
+   "orden": "curl http://academia.test/notas",
+   "sale": "Versión 2, desde notas-77549bd777-mbchk\n(200)",
+   "quien": "notas"
+  },
+  "academia/ana": {
+   "orden": "curl http://academia.test/notas/ana",
+   "sale": "Versión 2, desde notas-77549bd777-mbchk\n(200)",
+   "quien": "notas"
+  },
+  "academia/notasdehoy": {
+   "orden": "curl http://academia.test/notasdehoy",
+   "sale": "Versión 1, desde web-64bd88f796-rwg2t\n(200)",
+   "quien": "web"
+  },
+  "otra/raiz": {
+   "orden": "curl http://otra.test/",
+   "sale": "(404)",
+   "quien": "nadie"
+  },
+  "otra/notas": {
+   "orden": "curl http://otra.test/notas",
+   "sale": "(404)",
+   "quien": "nadie"
+  },
+  "otra/ana": {
+   "orden": "curl http://otra.test/notas/ana",
+   "sale": "(404)",
+   "quien": "nadie"
+  },
+  "otra/notasdehoy": {
+   "orden": "curl http://otra.test/notasdehoy",
+   "sale": "(404)",
+   "quien": "nadie"
+  }
+ },
+ "pesos": {
+  "100/0": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "90/10": "nwwwwwwwwwwwwwwwwwwwwwwwwwwwwnwwwwwwwwnnwnnnwwwnwwwwwwwwwwwwnwwwwwwwwwwwwwwnwwnwwwwwwwwwwnwwwwnwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwnwwwwnwwwwwwwwwwwnwwnwwwwwwwwwwwwwwwwwwwnwwnwwwnwwwnwwwwwwwwwwwwwnwwwwwwwwwwwwwnwwwwwwwwwwwwwwwwwwwnwnwwwwwwnwwnwwwnwwwwwwwwwwwwwwwwnwwwwwwwwwwwwnwwwwwwwwwwwwwwnwwwwwwwwwwww",
+  "50/50": "nnwwnwnnnwwwnnwwwnnnwnnwwnnwwnnwnwwwnwwwnnwnnwwnnwnwnnnnwwwwnwnwwwwwwwwwnwwwwwwnwnwnwwwwnnwwnnwnwwnnnnnnnnnnnwwnnnnnnnnnnwwnnnwnwnnwnwwnnwwnwnwwnwwwnnwwnwwwwnnwnwwnnnwwwwwnwnwnwnnwnwnnwwnnnwwnnwnwwwwnwwwnnnwwwwwwnnnnwnwwnnwnwnnnwwnwwnnwwnnnnwnwnwnwwnwnwnnwwnnwnnnwnwnnnnwnwwwnnnnnnnwwwnwwwwnwwwnnwwwn",
+  "0/100": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+ },
+ "sin_nadie": "resource mapping not found for name: \"puerta\" namespace: \"\" from \"/home/claude/docker-acinstitut/programas/25/puerta.yaml\": no matches for kind \"Gateway\" in version \"gateway.networking.k8s.io/v1\"",
+ "imagen": "registry.k8s.io/cloud-provider-kind/cloud-controller-manager:v0.12.0",
+ "gateway": "NAME     CLASS                 ADDRESS      PROGRAMMED   AGE\npuerta   cloud-provider-kind   172.18.0.5   True         2s",
+ "clase": [
+  [
+   "NAME",
+   "CONTROLLER",
+   "ACCEPTED"
+  ],
+  [
+   "cloud-provider-kind",
+   "kind.sigs.k8s.io/gateway-controller",
+   "True"
+  ]
+ ],
+ "cajas": "kindccm-gw-6ce1d586222a\tenvoyproxy/envoy:v1.33.2\nacademia-control-plane\tkindest/node:v1.37.0\nacademia-worker2\tkindest/node:v1.37.0\nacademia-worker\tkindest/node:v1.37.0",
+ "por_donde": "0.0.0.0:32774->80/tcp, 0.0.0.0:32775->10000/tcp",
+ "https": {
+  "puerto": true,
+  "sin": "curl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.",
+  "con": "Versión 2, desde notas-77549bd777-mbchk",
+  "estado": [
+   {
+    "attachedRoutes": 1,
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-12-27T01:21:20Z",
+      "message": "All references resolved",
+      "observedGeneration": 2,
+      "reason": "ResolvedRefs",
+      "status": "True",
+      "type": "ResolvedRefs"
+     },
+     {
+      "lastTransitionTime": "2026-12-27T01:21:20Z",
+      "message": "Listener is valid",
+      "observedGeneration": 2,
+      "reason": "Accepted",
+      "status": "True",
+      "type": "Accepted"
+     },
+     {
+      "lastTransitionTime": "2026-12-27T01:21:20Z",
+      "message": "Listener is programmed",
+      "observedGeneration": 2,
+      "reason": "Programmed",
+      "status": "True",
+      "type": "Programmed"
+     }
+    ],
+    "name": "http",
+    "supportedKinds": [
+     {
+      "group": "gateway.networking.k8s.io",
+      "kind": "HTTPRoute"
+     }
+    ]
+   },
+   {
+    "attachedRoutes": 1,
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-12-27T01:21:49Z",
+      "message": "All references resolved",
+      "observedGeneration": 2,
+      "reason": "ResolvedRefs",
+      "status": "True",
+      "type": "ResolvedRefs"
+     },
+     {
+      "lastTransitionTime": "2026-12-27T01:21:49Z",
+      "message": "Listener is valid",
+      "observedGeneration": 2,
+      "reason": "Accepted",
+      "status": "True",
+      "type": "Accepted"
+     },
+     {
+      "lastTransitionTime": "2026-12-27T01:21:49Z",
+      "message": "Listener is programmed",
+      "observedGeneration": 2,
+      "reason": "Programmed",
+      "status": "True",
+      "type": "Programmed"
+     }
+    ],
+    "name": "https",
+    "supportedKinds": [
+     {
+      "group": "gateway.networking.k8s.io",
+      "kind": "HTTPRoute"
+     }
+    ]
+   }
+  ]
+ }
+}

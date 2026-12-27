@@ -1,0 +1,11 @@
+services:
+  web:
+    image: academia-web:1
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8000"
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://localhost:8000', timeout=1)"
+      interval: 2s
+      retries: 2
