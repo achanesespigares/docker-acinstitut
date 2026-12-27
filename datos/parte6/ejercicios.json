@@ -1,0 +1,17 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "viva": {
+  "pagina": "Un momento\nLa base de datos no contesta. Prueba otra vez en unos segundos.",
+  "pods": "NAME                   READY   STATUS    RESTARTS   AGE\nweb-5bb87fd7d7-lzq95   1/1     Running   0          22s\nweb-5bb87fd7d7-nh6d9   1/1     Running   0          22s\nweb-5bb87fd7d7-nxlgf   1/1     Running   0          22s",
+  "reinicios": 0,
+  "vuelve": 3.1
+ },
+ "lista": {
+  "pagina": "curl: (56) Recv failure: Connection reset by peer",
+  "pods": "NAME                   READY   STATUS    RESTARTS   AGE\nweb-5c65bfc774-6sjm7   0/1     Running   0          23s\nweb-5c65bfc774-l6vjv   0/1     Running   0          23s\nweb-5c65bfc774-wj72j   0/1     Running   0          23s",
+  "reinicios": 0,
+  "vuelve": 3.7
+ }
+}

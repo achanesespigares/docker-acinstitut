@@ -1,0 +1,51 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "aplica": "configmap/base-gf6chhdtbm created\nsecret/clave-m5c7dg6g5b created\nservice/db created\nservice/web created\npersistentvolumeclaim/datos created\ndeployment.apps/db created\ndeployment.apps/web created",
+ "tarda": 10,
+ "pods": [
+  {
+   "nombre": "web-5bb87fd7d7-2kcl2",
+   "nodo": "academia-worker2",
+   "veces": 0
+  },
+  {
+   "nombre": "web-5bb87fd7d7-plwp7",
+   "nodo": "academia-worker",
+   "veces": 0
+  },
+  {
+   "nombre": "web-5bb87fd7d7-zvfgk",
+   "nodo": "academia-worker",
+   "veces": 0
+  },
+  {
+   "nombre": "db-54875976bf-2nslk",
+   "nodo": "academia-worker2",
+   "veces": 0
+  }
+ ],
+ "tabla": "NAME                   READY   STATUS    RESTARTS   AGE\ndb-54875976bf-2nslk    1/1     Running   0          10s\nweb-5bb87fd7d7-2kcl2   1/1     Running   0          9s\nweb-5bb87fd7d7-plwp7   1/1     Running   0          9s\nweb-5bb87fd7d7-zvfgk   1/1     Running   0          10s",
+ "inicio": "Los grupos\nGrupo  Alumnos  Plazas libres  \n2A  Elena, Hugo, Lucía, Marc, Nora  0  \n2B  Aisha, Iker, Pau  2  \nVersión 1 · te atiende web-5bb87fd7d7-2kcl2",
+ "generados": [
+  "configmap/base-gf6chhdtbm",
+  "configmap/kube-root-ca.crt",
+  "secret/clave-m5c7dg6g5b"
+ ],
+ "otra_vez": "configmap/base-gf6chhdtbm unchanged\nsecret/clave-m5c7dg6g5b unchanged\nservice/db unchanged\nservice/web unchanged\npersistentvolumeclaim/datos unchanged\ndeployment.apps/db unchanged\ndeployment.apps/web unchanged",
+ "quienes": [
+  "web-5bb87fd7d7-2kcl2",
+  "web-5bb87fd7d7-plwp7",
+  "web-5bb87fd7d7-zvfgk"
+ ],
+ "nota": [
+  "6,80",
+  "Guardada",
+  "7,28"
+ ],
+ "tras_borrar_db": "7,28",
+ "clave_nueva": "configmap/base-gf6chhdtbm unchanged\nsecret/clave-2fckb584k8 created\nservice/db unchanged\nservice/web unchanged\npersistentvolumeclaim/datos unchanged\ndeployment.apps/db configured\ndeployment.apps/web configured",
+ "clave_nueva_pods": "NAME                   READY   STATUS    RESTARTS   AGE\ndb-5d844cc8d6-lj2l7    1/1     Running   0          25s\nweb-5bb87fd7d7-2kcl2   1/1     Running   0          39s\nweb-5bb87fd7d7-plwp7   1/1     Running   0          39s\nweb-5bb87fd7d7-zvfgk   1/1     Running   0          40s\nweb-5c89878498-z4fws   0/1     Running   0          25s",
+ "clave_nueva_pagina": 1
+}

@@ -1,0 +1,31 @@
+{
+ "docker": "29.10.2",
+ "compose": "5.8.1",
+ "antes": 0,
+ "descargar": 20.6,
+ "construir": 5.7,
+ "arrancar": 4.6,
+ "ps": "SERVICE   IMAGE                STATUS                   PORTS\ndb        postgres:19-alpine   Up 4 seconds (healthy)   5432/tcp\nweb       academia:1           Up 1 second (healthy)    127.0.0.1:8081->8000/tcp",
+ "paginas": {
+  "/": true,
+  "/horario/2A": true,
+  "/horario/2B": true,
+  "/boletin/Aisha": true,
+  "/boletin/Elena": true,
+  "/boletin/Hugo": true,
+  "/boletin/Iker": true,
+  "/boletin/Marc": true,
+  "/boletin/Nora": true,
+  "/boletin/Pau": true
+ },
+ "inicio": "Los grupos\nGrupo  Alumnos  Plazas libres  \n2A  Elena, Hugo, Lucía, Marc, Nora  0  \n2B  Aisha, Iker, Pau  2  \nVersión 1 · te atiende 85d07fed1098",
+ "nora": "Boletín de Nora\nAsignatura  Exámenes  Con nota  Media  \nFísica  2  2  6,80  \nInglés  1  1  7,70  \nMatemáticas  2  1  6,80  \nQuímica  1  1  8,10  \nFalta Matemáticas, del 11/11/2026:  Guardar\nVersión 1 · te atiende 85d07fed1098",
+ "otra_vez": 3.6,
+ "memoria": "academia-web-1\t25.92MiB / 64MiB\nacademia-db-1\t27.34MiB / 256MiB",
+ "pesa": {
+  "postgres:19-alpine": 452,
+  "python:3.14-slim": 180,
+  "academia:1": 213
+ },
+ "sin_clave": "Error response from daemon: invalid mount config for type \"bind\": bind source path does not exist: …/academia/clave.txt"
+}

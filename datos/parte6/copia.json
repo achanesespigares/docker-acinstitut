@@ -1,0 +1,22 @@
+{
+ "docker": "29.10.2",
+ "compose": "5.8.1",
+ "antes": "6,80",
+ "guarda": "Guardada",
+ "con_nota": "7,28",
+ "copia_kb": 19,
+ "down": [
+  "Container academia-web-1 Removed",
+  "Container academia-db-1 Removed",
+  "Network academia_fuera Removed",
+  "Volume academia_datos Removed",
+  "Network academia_dentro Removed"
+ ],
+ "tras_perderlo": "6,80",
+ "recupera": {
+  "codigo": 0,
+  "sale": " set_config\n------------\n\n(1 row)\n\n setval\n--------\n      8\n(1 row)\n\n setval\n--------\n     12\n(1 row)\n\n setval\n--------\n      3\n(1 row)"
+ },
+ "despues": "7,28",
+ "pruebas": "DO"
+}

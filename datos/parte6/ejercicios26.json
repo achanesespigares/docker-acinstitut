@@ -1,0 +1,38 @@
+{
+ "docker": "29.10.2",
+ "compose": "5.8.1",
+ "base_sigue": [
+  "8",
+  "Boletín de Nora"
+ ],
+ "tabla": {
+  "up": 0,
+  "esta": "0",
+  "desde_cero": "1"
+ },
+ "clave": {
+  "web": "Un momento\nLa base de datos no contesta. Prueba otra vez en unos segundos.",
+  "base": [
+   "password authentication failed for user \"postgres\""
+  ],
+  "despues": "Boletín de Nora"
+ },
+ "dos": {
+  "codigo": 1,
+  "sale": "Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint pruebas-web-1 (b78fc836f369960ec20416fadda71fdde70c1593bb1eb3456839220b4f7a1a08): Bind for 127.0.0.1:8082 failed: port is already allocated"
+ },
+ "cambio_web": [
+  "FROM otra vez",
+  "WORKDIR ya",
+  "COPY ya",
+  "RUN ya",
+  "COPY otra vez"
+ ],
+ "cambio_lista": [
+  "FROM otra vez",
+  "WORKDIR ya",
+  "COPY otra vez",
+  "RUN otra vez",
+  "COPY otra vez"
+ ]
+}

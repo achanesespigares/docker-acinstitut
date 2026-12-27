@@ -1,0 +1,52 @@
+name: academia
+
+services:
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_DB: academia
+      POSTGRES_PASSWORD_FILE: /run/secrets/clave
+    secrets: [clave]
+    volumes:
+      - datos:/var/lib/postgresql
+      - ./base:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: pg_isready -h localhost -U postgres
+      start_period: 30s
+      start_interval: 1s
+    networks: [dentro]
+    restart: unless-stopped
+    mem_limit: 256m
+
+  web:
+    build: ./web
+    image: academia:1
+    environment:
+      DB: db
+    secrets: [clave]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8000"
+    networks: [dentro, fuera]
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://localhost:8000/lista')"
+      start_period: 30s
+      start_interval: 1s
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 64m
+
+networks:
+  dentro:
+    internal: true
+  fuera:
+
+volumes:
+  datos:
+
+secrets:
+  clave:
+    file: ./clave.txt

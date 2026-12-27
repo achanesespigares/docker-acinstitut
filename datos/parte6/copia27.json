@@ -1,0 +1,14 @@
+{
+ "docker": "29.10.2",
+ "kubernetes": "1.37.0",
+ "kind": "0.33.0",
+ "antes": "6,80",
+ "con_nota": "7,28",
+ "discos": "No resources found in default namespace.",
+ "tras_perderlo": "6,80",
+ "recupera": {
+  "codigo": 0,
+  "errores": 0
+ },
+ "despues": "7,28"
+}

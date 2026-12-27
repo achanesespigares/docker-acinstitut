@@ -1,0 +1,69 @@
+{
+ "docker": "29.10.2",
+ "compose": "5.8.1",
+ "casos": {
+  "clave": {
+   "orden": "docker compose up -d --wait\n$ docker compose logs db",
+   "sale": "dependency failed to start: container academia-db-1 is unhealthy\n/run/secrets/clave: No such file or directory",
+   "quien": "no",
+   "puede": false,
+   "arranca": false
+  },
+  "base": {
+   "orden": "docker compose up -d --wait\n$ curl http://localhost:8080/boletin/Nora",
+   "sale": "container academia-web-1 is unhealthy\nAlgo está mal montado\nrelation \"boletin\" does not exist",
+   "quien": "no",
+   "puede": false,
+   "arranca": false
+  },
+  "red": {
+   "orden": "docker compose up -d --wait\n$ curl http://localhost:8080/boletin/Nora",
+   "sale": "container academia-web-1 is unhealthy\nUn momento\nLa base de datos no contesta. Prueba otra vez en unos segundos.",
+   "quien": "no",
+   "puede": false,
+   "arranca": false
+  },
+  "restart": {
+   "orden": "docker compose exec web sh -c 'kill 1'\n$ curl http://localhost:8080/boletin/Nora",
+   "sale": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+   "quien": "luego",
+   "puede": false,
+   "arranca": true
+  },
+  "datos": {
+   "orden": "docker compose down\n$ docker compose up -d",
+   "sale": "Matemáticas  7,28   (antes, con la nota nueva)\nMatemáticas  6,80   (después)",
+   "quien": "luego",
+   "puede": false,
+   "arranca": true
+  },
+  "local": {
+   "orden": "curl http://192.0.2.2:8080",
+   "sale": "Los grupos\nGrupo  Alumnos  Plazas libres  \n2A  Elena, Hugo, Lucía, Marc, Nora  0  \n2B  Aisha, Iker, Pau  2  ",
+   "quien": "peligro",
+   "puede": false,
+   "arranca": true
+  },
+  "lectura": {
+   "orden": "docker compose exec web sh -c 'echo malo > /tmp/x; cat /tmp/x'",
+   "sale": "malo",
+   "quien": "peligro",
+   "puede": false,
+   "arranca": true
+  },
+  "dentro": {
+   "orden": "docker compose exec db ip route",
+   "sale": "default via 172.20.0.1 dev eth0\n172.20.0.0/16 dev eth0 scope link  src 172.20.0.2",
+   "quien": "peligro",
+   "puede": false,
+   "arranca": true
+  }
+ },
+ "ip": "192.0.2.2",
+ "con_todo": {
+  "local": "curl: (7) Failed to connect to 192.0.2.2 port 8080 after 0 ms: Couldn't connect to server",
+  "lectura": "sh: 1: cannot create /tmp/x: Read-only file system\ncat: /tmp/x: No such file or directory",
+  "dentro": "172.20.0.0/16 dev eth0 scope link  src 172.20.0.2",
+  "no_vale": "Esa nota no vale\nLa base de datos no la ha aceptado: new row for relation \"notas\" violates check constraint \"notas_nota_check\""
+ }
+}

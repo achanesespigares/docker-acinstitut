@@ -1,0 +1,14 @@
+resources:
+  - k8s/db.yaml
+  - k8s/web.yaml
+configMapGenerator:
+  - name: base
+    files:
+      - base/1-tablas.sql
+      - base/2-datos.sql
+      - base/3-vistas.sql
+      - base/4-pruebas.sql
+secretGenerator:
+  - name: clave
+    files:
+      - clave=clave.txt

@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: web
+      containers:
+        - name: web
+          image: academia:1
+          env:
+            - name: DB
+              value: db
+          startupProbe:
+            httpGet:
+              path: /lista
+              port: 8000
+            periodSeconds: 1
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /viva
+              port: 8000
+            periodSeconds: 1
+          livenessProbe:
+            httpGet:
+              path: /viva
+              port: 8000
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          securityContext:
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            limits:
+              memory: 64Mi
+          volumeMounts:
+            - name: clave
+              mountPath: /run/secrets/clave
+              subPath: clave
+      volumes:
+        - name: clave
+          secret:
+            secretName: clave
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  type: NodePort
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 8000
+      nodePort: 30080
