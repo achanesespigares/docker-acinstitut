@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si usas este libro, cítalo así."
+title: "Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor"
+type: software
+authors:
+  - family-names: "Chanes Espigares"
+    given-names: "Antonio"
+version: 0.1.0
+license: CC-BY-NC-ND-4.0
+url: "https://docker.antonychanes.com"
+repository-code: "https://github.com/achanesespigares/docker-acinstitut"
+keywords: ["Docker", "Kubernetes", "contenedores", "Docker Compose", "programación", "educación", "visualización", "Jupyter Book"]
+preferred-citation:
+  type: book
+  title: "Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor"
+  authors:
+    - family-names: "Chanes Espigares"
+      given-names: "Antonio"
+  publisher:
+    name: "AC Institut"
+  year: 2026
+  version: 0.1.0
+  url: "https://docker.antonychanes.com"

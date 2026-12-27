@@ -1,0 +1,32 @@
+{
+  "title": "Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "version": "0.1.0",
+  "language": "spa",
+  "access_right": "open",
+  "license": "cc-by-nc-nd-4.0",
+  "creators": [
+    {
+      "name": "Chanes Espigares, Antonio"
+    }
+  ],
+  "imprint_publisher": "AC Institut",
+  "description": "<p>Libro de Docker y Kubernetes en español, para empezar desde cero. Son 27 capítulos en seis partes, con dos rutas: la base y «A fondo». Enseña a predecir qué va a pasar y a comprobarlo después con visualizadores. Lo que se ve en ellos son construcciones, arranques y accidentes grabados con Docker y Kubernetes de verdad.</p><p>Acaba con un proyecto completo: la web de una academia, con su base de datos, puesta en marcha con Compose y con Kubernetes.</p><p>Se lee en <a href=\"https://docker.antonychanes.com\">docker.antonychanes.com</a>. Esta copia guarda el texto, los visualizadores, los datos y los programas con los que se construye. Forma parte de la colección «Mirar y ver», de AC Institut.</p><p>Los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.</p>",
+  "keywords": [
+    "Docker",
+    "Kubernetes",
+    "contenedores",
+    "Docker Compose",
+    "programación",
+    "educación",
+    "visualización",
+    "Jupyter Book"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://docker.antonychanes.com",
+      "relation": "isSourceOf"
+    }
+  ]
+}

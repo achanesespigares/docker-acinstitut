@@ -54,6 +54,10 @@ herramientas/vista.py     vista previa en una sola página, sin MyST
 
 Ningún resultado se escribe a mano. Al subir de versión de Docker: `python3 herramientas/graba_parte1.py`, `python3 herramientas/graba.py`, `python3 herramientas/graba_parte2.py`, `python3 herramientas/graba_parte3.py`, `python3 herramientas/graba_parte4.py`, `python3 herramientas/graba_parte5.py` y `python3 herramientas/graba_parte6.py`, y después `python3 herramientas/comprobar.py`.
 
+## Versiones
+
+Cada versión numerada se publica como *release* y queda archivada en Zenodo con su DOI. Antes de cada una se cambia `version` en `CITATION.cff`, en `.zenodo.json` y en `package.json`, y se ejecuta `herramientas/comprobar.py`, que mira que las tres digan lo mismo.
+
 ## Licencia
 
-[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Además, los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. © Antonio Chanes Espigares · AC Institut.
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es), con el texto completo en `LICENSE`. Los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. © Antonio Chanes Espigares · AC Institut.
