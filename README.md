@@ -1,5 +1,7 @@
 # Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor
 
+[![DOI](https://zenodo.org/badge/github/1512655602.svg)](https://doi.org/10.5281/zenodo.25700450)
+
 Libro de la colección «Mirar y ver» (AC Institut), hecho con Jupyter Book 2 (motor MyST). Se lee en <https://docker.antonychanes.com>. Son 27 capítulos en seis partes.
 
 ```
@@ -57,6 +59,12 @@ Ningún resultado se escribe a mano. Al subir de versión de Docker: `python3 he
 ## Versiones
 
 Cada versión numerada se publica como *release* y queda archivada en Zenodo con su DOI. Antes de cada una se cambia `version` en `CITATION.cff`, en `.zenodo.json` y en `package.json`, y se ejecuta `herramientas/comprobar.py`, que mira que las tres digan lo mismo.
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25700451>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25700450>, que lleva a la última versión.
 
 ## Licencia
 

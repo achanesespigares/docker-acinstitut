@@ -26,6 +26,12 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 | **V · Kubernetes** | Que siga en marcha aunque algo se caiga |
 | **VI · Proyectos** | La academia del libro de SQL, en marcha |
 
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · Docker y Kubernetes · cómo piensa un contenedor* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25700451](https://zenodo.org/records/25700451)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25700450](https://zenodo.org/records/25700450), que lleva siempre a la última.
+:::
+
 :::{note} Licencia
 Texto, diagramas y diseño: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
 :::
